@@ -26,10 +26,10 @@ class FeaturesTable(private val db: Database) {
         }
     }
 
-    suspend fun keepCached(rows: Int): Long = db.transaction { connection ->
+    suspend fun pruneCached(before: Instant): Long = db.transaction { connection ->
         RowChanges.counted(connection) {
-            connection.prepare(KEEP_CACHED).use { st ->
-                st.bindLong(1, rows.toLong())
+            connection.prepare(PRUNE_CACHED).use { st ->
+                st.bindLong(1, before.epochSecond)
                 st.step()
             }
         }
@@ -57,8 +57,7 @@ class FeaturesTable(private val db: Database) {
     }
 
     private companion object {
-        const val KEEP_CACHED = "DELETE FROM features WHERE rowid IN (SELECT rowid FROM features " +
-            "WHERE key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool) " +
-            "ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET ?)"
+        const val PRUNE_CACHED = "DELETE FROM features WHERE created_at < ? " +
+            "AND key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool)"
     }
 }

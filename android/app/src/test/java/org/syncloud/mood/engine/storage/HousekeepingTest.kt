@@ -49,48 +49,49 @@ class HousekeepingTest {
     }
 
     @Test
-    fun vectorsKeepLibraryPoolAndListenedSongsPlusTheNewestOthers() = runBlocking {
+    fun vectorsKeepLibraryPoolAndListenedSongsPlusThoseAnalysedWithinAYear() = runBlocking {
         val db = open()
         seedProtectedSongs(db)
-        for (key in listOf("spotify:track:saved", "deezer:pooled", "spotify:track:liked")) putVector(db, key, OLD)
-        for (i in 1..5) putVector(db, "deezer:$i", OLD.plus(Duration.ofDays(i.toLong())))
+        for (key in listOf("spotify:track:saved", "deezer:pooled", "spotify:track:liked")) putVector(db, key, ANCIENT)
+        putVector(db, "deezer:expired", YEAR_AND_A_DAY)
+        putVector(db, "deezer:kept", YEAR_LESS_A_DAY)
 
-        housekeeping(db, Options(analysisCacheRows = 2)).clean(NOW, RUN)
+        housekeeping(db).clean(NOW, RUN)
 
-        assertEquals(listOf("deezer:4", "deezer:5", "deezer:pooled", "spotify:track:liked", "spotify:track:saved"), keys(db, "SELECT key FROM vectors ORDER BY key"))
+        assertEquals(listOf("deezer:kept", "deezer:pooled", "spotify:track:liked", "spotify:track:saved"), keys(db, "SELECT key FROM vectors ORDER BY key"))
     }
 
     @Test
-    fun featuresKeepLibraryAndPoolVectorKeysPlusTheNewestOthers() = runBlocking {
+    fun featuresKeepLibraryAndPoolVectorKeysPlusThoseComputedWithinAYear() = runBlocking {
         val db = open()
         seedProtectedSongs(db)
-        db.features.put(listOf(Features(key = "spotify:track:saved"), Features(key = "deezer:pooled"), Features(key = "spotify:track:liked")), OLD)
-        for (i in 1..3) db.features.put(listOf(Features(key = "deezer:$i")), OLD.plus(Duration.ofDays(i.toLong())))
+        db.features.put(listOf(Features(key = "spotify:track:saved"), Features(key = "deezer:pooled"), Features(key = "spotify:track:liked")), ANCIENT)
+        db.features.put(listOf(Features(key = "deezer:expired")), YEAR_AND_A_DAY)
+        db.features.put(listOf(Features(key = "deezer:kept")), YEAR_LESS_A_DAY)
 
-        housekeeping(db, Options(analysisCacheRows = 1)).clean(NOW, RUN)
+        housekeeping(db).clean(NOW, RUN)
 
-        assertEquals(listOf("deezer:3", "deezer:pooled", "spotify:track:saved"), db.features.all().keys.sorted())
+        assertEquals(listOf("deezer:kept", "deezer:pooled", "spotify:track:saved"), db.features.all().keys.sorted())
     }
 
     @Test
-    fun songMetaKeepsLibraryAndPoolUrisPlusTheNewestOthers() = runBlocking {
+    fun songMetaKeepsLibraryAndPoolUrisPlusThoseCheckedWithinAYear() = runBlocking {
         val db = open()
         seedProtectedSongs(db)
-        for (uri in listOf("spotify:track:saved", "spotify:track:pooled", "deezer:pooled")) db.songMeta.put(SongMeta(uri = uri, checkedAt = OLD))
-        for (i in 1..3) db.songMeta.put(SongMeta(uri = "spotify:track:$i", checkedAt = OLD.plus(Duration.ofDays(i.toLong()))))
+        for (uri in listOf("spotify:track:saved", "spotify:track:pooled", "deezer:pooled")) db.songMeta.put(SongMeta(uri = uri, checkedAt = ANCIENT))
+        db.songMeta.put(SongMeta(uri = "spotify:track:expired", checkedAt = YEAR_AND_A_DAY))
+        db.songMeta.put(SongMeta(uri = "spotify:track:kept", checkedAt = YEAR_LESS_A_DAY))
 
-        housekeeping(db, Options(analysisCacheRows = 1)).clean(NOW, RUN)
+        housekeeping(db).clean(NOW, RUN)
 
-        assertEquals(listOf("spotify:track:3", "spotify:track:pooled", "spotify:track:saved"), db.songMeta.all().keys.sorted())
+        assertEquals(listOf("spotify:track:kept", "spotify:track:pooled", "spotify:track:saved"), db.songMeta.all().keys.sorted())
     }
 
     @Test
     fun likesUnlikesAndDislikesStayWhileListeningExpiresAfterAYear() = runBlocking {
         val db = open()
-        val yearAgo = NOW.minus(Duration.ofDays(366))
-        val recent = NOW.minus(Duration.ofDays(364))
         val kinds = listOf(EventKinds.PLAY, EventKinds.COMPLETE, EventKinds.SKIP, EventKinds.LIKE, EventKinds.UNLIKE, EventKinds.DISLIKE)
-        db.events.add(kinds.map { event("spotify:track:old-$it", it, yearAgo) } + kinds.map { event("spotify:track:new-$it", it, recent) })
+        db.events.add(kinds.map { event("spotify:track:old-$it", it, YEAR_AND_A_DAY) } + kinds.map { event("spotify:track:new-$it", it, YEAR_LESS_A_DAY) })
 
         housekeeping(db).clean(NOW, RUN)
 
@@ -104,8 +105,8 @@ class HousekeepingTest {
         val db = open()
         db.recommendations.save(
             listOf(
-                Recommendation(uri = "spotify:track:old", runId = "old", createdAt = NOW.minus(Duration.ofDays(91))),
-                Recommendation(uri = "spotify:track:recent", runId = "recent", createdAt = NOW.minus(Duration.ofDays(89))),
+                Recommendation(uri = "spotify:track:old", runId = "old", createdAt = YEAR_AND_A_DAY),
+                Recommendation(uri = "spotify:track:recent", runId = "recent", createdAt = YEAR_LESS_A_DAY),
                 Recommendation(uri = "spotify:track:latest", runId = RUN, createdAt = NOW),
             ),
         )
@@ -113,14 +114,14 @@ class HousekeepingTest {
         housekeeping(db).clean(NOW, RUN)
         assertEquals(listOf("spotify:track:latest", "spotify:track:recent"), db.recommendations.all().map { it.uri }.sorted())
 
-        housekeeping(db, Options(recommendationMaxAge = Duration.ZERO)).clean(NOW, RUN)
+        housekeeping(db, Options(retention = Duration.ZERO)).clean(NOW, RUN)
         assertEquals(listOf("spotify:track:latest"), db.recommendations.all().map { it.uri })
     }
 
     @Test
     fun aLatestRunOlderThanTheWindowIsStillKept() = runBlocking {
         val db = open()
-        db.recommendations.save(listOf(Recommendation(uri = "spotify:track:a", runId = RUN, createdAt = NOW.minus(Duration.ofDays(200)))))
+        db.recommendations.save(listOf(Recommendation(uri = "spotify:track:a", runId = RUN, createdAt = ANCIENT)))
 
         housekeeping(db).clean(NOW, RUN)
 
@@ -128,12 +129,12 @@ class HousekeepingTest {
     }
 
     @Test
-    fun failuresAndMusicBrainzIdsExpireAfterNinetyDays() = runBlocking {
+    fun failuresAndMusicBrainzIdsExpireAfterAYear() = runBlocking {
         val db = open()
-        db.vectors.markFailed("deezer:old", "no preview", NOW.minus(Duration.ofDays(91)))
-        db.vectors.markFailed("deezer:new", "no preview", NOW.minus(Duration.ofDays(89)))
-        db.mbids.put("isrc:OLD", MbidEntry("r", "a", "A", NOW.minus(Duration.ofDays(91))))
-        db.mbids.put("isrc:NEW", MbidEntry("r", "a", "A", NOW.minus(Duration.ofDays(89))))
+        db.vectors.markFailed("deezer:old", "no preview", YEAR_AND_A_DAY)
+        db.vectors.markFailed("deezer:new", "no preview", YEAR_LESS_A_DAY)
+        db.mbids.put("isrc:OLD", MbidEntry("r", "a", "A", YEAR_AND_A_DAY))
+        db.mbids.put("isrc:NEW", MbidEntry("r", "a", "A", YEAR_LESS_A_DAY))
 
         housekeeping(db).clean(NOW, RUN)
 
@@ -147,10 +148,10 @@ class HousekeepingTest {
         val db = open()
         db.pool.upsert(listOf(PoolTrack(uri = "spotify:track:stale", name = "S", artist = "A", vectorKey = "deezer:stale")), NOW.minus(Duration.ofDays(31)))
         db.pool.upsert(listOf(PoolTrack(uri = "spotify:track:fresh", name = "F", artist = "B", vectorKey = "deezer:fresh")), NOW.minus(Duration.ofDays(1)))
-        putVector(db, "deezer:stale", OLD)
-        putVector(db, "deezer:fresh", OLD)
+        putVector(db, "deezer:stale", ANCIENT)
+        putVector(db, "deezer:fresh", ANCIENT)
 
-        housekeeping(db, Options(analysisCacheRows = 0)).clean(NOW, RUN)
+        housekeeping(db).clean(NOW, RUN)
 
         assertEquals(listOf("spotify:track:fresh"), db.pool.all().map { it.uri })
         assertEquals(listOf("deezer:fresh"), keys(db, "SELECT key FROM vectors"))
@@ -160,10 +161,10 @@ class HousekeepingTest {
     fun aSongOnlyHeardOverAYearAgoLosesItsVectorInTheSamePass() = runBlocking {
         val db = open()
         db.events.add(listOf(event("spotify:track:heard", EventKinds.COMPLETE, NOW.minus(Duration.ofDays(400))), event("spotify:track:hated", EventKinds.DISLIKE, NOW.minus(Duration.ofDays(400)))))
-        putVector(db, "spotify:track:heard", OLD)
-        putVector(db, "spotify:track:hated", OLD)
+        putVector(db, "spotify:track:heard", ANCIENT)
+        putVector(db, "spotify:track:hated", ANCIENT)
 
-        housekeeping(db, Options(analysisCacheRows = 0)).clean(NOW, RUN)
+        housekeeping(db).clean(NOW, RUN)
 
         assertEquals(listOf("spotify:track:hated"), keys(db, "SELECT key FROM vectors"))
     }
@@ -204,11 +205,11 @@ class HousekeepingTest {
     @Test
     fun incrementalVacuumShrinksTheFileAfterDeletes() = runBlocking {
         val db = open(EMBEDDING)
-        for (i in 0 until 600) db.vectors.put("deezer:$i", "m", embedding(i), OLD.plusSeconds(i.toLong()))
-        housekeeping(db).clean(NOW, RUN)
+        for (i in 0 until 600) db.vectors.put("deezer:$i", "m", embedding(i), if (i < 10) OLD else ANCIENT)
+        housekeeping(db, Options(retention = Duration.ofDays(1000))).clean(NOW, RUN)
         val full = db.space.databaseBytes()
 
-        housekeeping(db, Options(analysisCacheRows = 10)).clean(NOW, RUN)
+        housekeeping(db).clean(NOW, RUN)
 
         val trimmed = db.space.databaseBytes()
         assertEquals(10L, db.vectors.count())
@@ -304,7 +305,7 @@ class HousekeepingTest {
     private suspend fun seedProtectedSongs(db: Database) {
         db.library.replace(listOf(LibraryTrack(uri = "spotify:track:saved", name = "Saved", artist = "A")))
         db.pool.upsert(listOf(PoolTrack(uri = "spotify:track:pooled", name = "Pooled", artist = "B", vectorKey = "deezer:pooled")), NOW)
-        db.events.add(listOf(event("spotify:track:liked", EventKinds.LIKE, NOW.minus(Duration.ofDays(500)))))
+        db.events.add(listOf(event("spotify:track:liked", EventKinds.LIKE, ANCIENT)))
     }
 
     private suspend fun putVector(db: Database, key: String, at: Instant) {
@@ -385,5 +386,8 @@ class HousekeepingTest {
         const val RUN = "2026-12-21T12:00:00Z"
         val NOW: Instant = Instant.parse("2026-12-21T12:00:00Z")
         val OLD: Instant = Instant.parse("2026-11-01T00:00:00Z")
+        val YEAR_AND_A_DAY: Instant = NOW.minus(Duration.ofDays(366))
+        val YEAR_LESS_A_DAY: Instant = NOW.minus(Duration.ofDays(364))
+        val ANCIENT: Instant = NOW.minus(Duration.ofDays(500))
     }
 }

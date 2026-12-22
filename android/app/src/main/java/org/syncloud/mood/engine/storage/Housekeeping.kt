@@ -18,14 +18,15 @@ class Housekeeping(
 ) {
 
     suspend fun clean(at: Instant, runId: String) {
+        val cutoff = at.minus(options.retention)
         val pool = db.pool.prune(at.minus(options.poolMaxAge), options.poolMaxRows)
-        val recommendations = db.recommendations.keepRun(runId, at.minus(options.recommendationMaxAge))
-        val events = db.events.prune(LISTENING, at.minus(options.playEventMaxAge))
-        val failures = db.vectors.pruneFailures(at.minus(options.failureMaxAge))
-        val mbids = db.mbids.prune(at.minus(options.mbidMaxAge))
-        val vectors = db.vectors.keepCached(options.analysisCacheRows)
-        val features = db.features.keepCached(options.analysisCacheRows)
-        val songMeta = db.songMeta.keepCached(options.analysisCacheRows)
+        val recommendations = db.recommendations.keepRun(runId, cutoff)
+        val events = db.events.prune(LISTENING, cutoff)
+        val failures = db.vectors.pruneFailures(cutoff)
+        val mbids = db.mbids.prune(cutoff)
+        val vectors = db.vectors.pruneCached(cutoff)
+        val features = db.features.pruneCached(cutoff)
+        val songMeta = db.songMeta.pruneCached(cutoff)
         log.info(
             "storage pruned",
             "pool", pool,

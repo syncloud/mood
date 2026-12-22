@@ -70,10 +70,10 @@ class VectorsTable(private val db: Database, private val format: VectorFormat) {
         rows.size
     }
 
-    suspend fun keepCached(rows: Int): Long = db.transaction { connection ->
+    suspend fun pruneCached(before: Instant): Long = db.transaction { connection ->
         RowChanges.counted(connection) {
-            connection.prepare(KEEP_CACHED).use { st ->
-                st.bindLong(1, rows.toLong())
+            connection.prepare(PRUNE_CACHED).use { st ->
+                st.bindLong(1, before.epochSecond)
                 st.step()
             }
         }
@@ -113,8 +113,7 @@ class VectorsTable(private val db: Database, private val format: VectorFormat) {
     }
 
     private companion object {
-        const val KEEP_CACHED = "DELETE FROM vectors WHERE rowid IN (SELECT rowid FROM vectors " +
-            "WHERE key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool) AND key NOT IN (SELECT uri FROM events) " +
-            "ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET ?)"
+        const val PRUNE_CACHED = "DELETE FROM vectors WHERE created_at < ? " +
+            "AND key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool) AND key NOT IN (SELECT uri FROM events)"
     }
 }

@@ -39,18 +39,17 @@ class SongMetaTable(private val db: Database) {
         db.read { connection -> connection.prepare("DELETE FROM song_meta").use { it.step() } }
     }
 
-    suspend fun keepCached(rows: Int): Long = db.transaction { connection ->
+    suspend fun pruneCached(before: Instant): Long = db.transaction { connection ->
         RowChanges.counted(connection) {
-            connection.prepare(KEEP_CACHED).use { st ->
-                st.bindLong(1, rows.toLong())
+            connection.prepare(PRUNE_CACHED).use { st ->
+                st.bindLong(1, before.epochSecond)
                 st.step()
             }
         }
     }
 
     private companion object {
-        const val KEEP_CACHED = "DELETE FROM song_meta WHERE rowid IN (SELECT rowid FROM song_meta " +
-            "WHERE uri NOT IN (SELECT uri FROM library) AND uri NOT IN (SELECT uri FROM pool) " +
-            "ORDER BY checked_at DESC, rowid DESC LIMIT -1 OFFSET ?)"
+        const val PRUNE_CACHED = "DELETE FROM song_meta WHERE checked_at < ? " +
+            "AND uri NOT IN (SELECT uri FROM library) AND uri NOT IN (SELECT uri FROM pool)"
     }
 }

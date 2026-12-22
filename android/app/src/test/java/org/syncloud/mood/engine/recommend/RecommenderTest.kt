@@ -277,7 +277,7 @@ class RecommenderTest {
     fun aRunCleansUpStorageAfterItsPoolIsStored() = runBlocking {
         w.seedRadioheadScenario()
         w.db.events.add(listOf(Event("spotify:track:old", "Old", "Gone Band", EventKinds.PLAY, 0, 0, w.now.minus(Duration.ofDays(400)))))
-        w.db.vectors.markFailed("deezer:404", "no preview", w.now.minus(Duration.ofDays(100)))
+        w.db.vectors.markFailed("deezer:404", "no preview", w.now.minus(Duration.ofDays(400)))
 
         w.engine.runOrWait()
 

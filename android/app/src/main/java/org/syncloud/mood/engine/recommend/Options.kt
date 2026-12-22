@@ -16,11 +16,7 @@ data class Options(
     val poolSize: Int = 450,
     val poolMaxRows: Int = 2000,
     val poolMaxAge: Duration = Duration.ofDays(30),
-    val analysisCacheRows: Int = 2000,
-    val failureMaxAge: Duration = Duration.ofDays(90),
-    val mbidMaxAge: Duration = Duration.ofDays(90),
-    val recommendationMaxAge: Duration = Duration.ofDays(90),
-    val playEventMaxAge: Duration = Duration.ofDays(365),
+    val retention: Duration = Duration.ofDays(365),
     val vectorConversionBatch: Int = 500,
     val vacuumReserveBytes: Long = 64L * 1024 * 1024,
 )
