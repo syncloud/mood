@@ -67,7 +67,6 @@ import org.syncloud.mood.engine.log.EngineLog
 import org.syncloud.mood.gl.CubeGlView
 import org.syncloud.mood.gl.GlRequester
 import org.syncloud.mood.ui.cube.CubePalette
-import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
 
@@ -279,7 +278,7 @@ fun CirclePicker(
             fading?.let { old -> if (fadingAlpha > 0f) drawTrace(current, old, null, fadingAlpha, 0f) }
             drawTrace(current, shown, finger.takeIf { stroking && stroke?.fired != true }, 1f, progress)
             if (stroke != null && progress > 0f) {
-                drawCountdown(current, progress, now)
+                drawCountdown(current, progress)
             } else if (!shown.isEmpty && !stroking) {
                 drawPlayLabel(textMeasurer, centre, if (latestLoading) 0.35f else 0.75f)
             }
@@ -337,23 +336,9 @@ private fun DrawScope.drawTrace(layout: CircleLayout, path: CirclePath, finger: 
     )
 }
 
-private fun DrawScope.drawCountdown(layout: CircleLayout, progress: Float, now: Long) {
-    val centre = Offset(layout.centreX, layout.centreY)
-    val radius = layout.centreRadius
-    drawSweep(Offset(layout.centreX - layout.radiusX, layout.centreY - layout.radiusY), Size(layout.radiusX * 2f, layout.radiusY * 2f), progress)
-    val pulse = 0.5f + 0.5f * sin(now / 1_000_000_000f * 2f * PI.toFloat() * 1.5f)
-    val ring = radius + (3f + 2f * pulse).dp.toPx()
-    val topLeft = Offset(centre.x - ring, centre.y - ring)
-    val size = Size(ring * 2f, ring * 2f)
-    drawCircle(
-        Brush.radialGradient(listOf(CubePalette.accent.copy(alpha = 0.18f * progress + 0.06f * pulse), Color.Transparent), center = centre, radius = radius * 1.2f),
-        radius = radius * 1.2f,
-        center = centre,
-    )
-    drawSweep(topLeft, size, progress)
-}
-
-private fun DrawScope.drawSweep(topLeft: Offset, size: Size, progress: Float) {
+private fun DrawScope.drawCountdown(layout: CircleLayout, progress: Float) {
+    val topLeft = Offset(layout.centreX - layout.radiusX, layout.centreY - layout.radiusY)
+    val size = Size(layout.radiusX * 2f, layout.radiusY * 2f)
     drawArc(
         CubePalette.accent.copy(alpha = 0.3f),
         startAngle = -90f,
