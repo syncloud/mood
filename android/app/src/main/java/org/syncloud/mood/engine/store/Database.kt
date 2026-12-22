@@ -7,11 +7,13 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.syncloud.mood.engine.vector.VectorFormat
 
 class Database private constructor(
     private val connection: SQLiteConnection,
     val path: String,
     private val io: CoroutineDispatcher,
+    format: VectorFormat,
 ) {
 
     private val lock = Mutex()
@@ -19,7 +21,7 @@ class Database private constructor(
 
     val settings = SettingsTable(this)
     val tokens = TokensTable(this)
-    val vectors = VectorsTable(this)
+    val vectors = VectorsTable(this, format)
     val library = LibraryTable(this)
     val events = EventsTable(this)
     val recommendations = RecommendationsTable(this)
@@ -66,7 +68,8 @@ class Database private constructor(
             "PRAGMA temp_store = MEMORY",
         )
 
-        fun open(driver: SQLiteDriver, path: String, io: CoroutineDispatcher): Database {
+        fun open(driver: SQLiteDriver, path: String, io: CoroutineDispatcher, dimension: Int): Database {
+            require(dimension > 0) { "vector dimension must be positive, got $dimension" }
             val connection = try {
                 driver.open(path)
             } catch (e: Exception) {
@@ -79,7 +82,7 @@ class Database private constructor(
                 connection.close()
                 throw IllegalStateException("create schema in $path: ${e.message}", e)
             }
-            return Database(connection, path, io)
+            return Database(connection, path, io, VectorFormat(dimension))
         }
     }
 }

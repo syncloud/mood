@@ -16,8 +16,9 @@ import kotlin.math.abs
 object CubeFixtures {
 
     val NOW: Instant = Instant.parse("2026-12-19T12:00:00Z")
+    const val DIMENSION = 3
 
-    fun open(folder: TemporaryFolder): Database = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO)
+    fun open(folder: TemporaryFolder): Database = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO, DIMENSION)
 
     fun service(
         db: Database,

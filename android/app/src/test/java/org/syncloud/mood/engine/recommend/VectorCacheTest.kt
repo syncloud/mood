@@ -38,7 +38,7 @@ class VectorCacheTest {
         ),
     )
 
-    private fun open(): Database = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO)
+    private fun open(): Database = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO, DIMENSION)
 
     @Test
     fun seedWithoutPreviewUsesAnotherDeezerVersion() = runBlocking {
@@ -146,5 +146,9 @@ class VectorCacheTest {
         } finally {
             db.close()
         }
+    }
+
+    private companion object {
+        const val DIMENSION = 2
     }
 }

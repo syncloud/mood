@@ -36,7 +36,7 @@ class CubeServiceGoldenTest {
         assertTrue(fixture.points.isNotEmpty() && fixture.plays.isNotEmpty() && fixture.plays.all { it.picks.isNotEmpty() })
         val path = File(folder.root, "mood.db")
         WorldFiles.copyDatabase(path)
-        val db = Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO)
+        val db = Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO, WorldFiles.DIMENSION)
         try {
             val service = CubeService(
                 db = db,

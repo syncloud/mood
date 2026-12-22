@@ -38,7 +38,7 @@ class StoreTest {
     }
 
     private fun open(path: String = File(folder.root, "mood.db").path): Database =
-        Database.open(BundledSQLiteDriver(), path, Dispatchers.IO).also { opened += it }
+        Database.open(BundledSQLiteDriver(), path, Dispatchers.IO, DIMENSION).also { opened += it }
 
     @Test
     fun eventsAreIdempotent() = runBlocking {
@@ -126,7 +126,7 @@ class StoreTest {
     @Test
     fun featuresAndPoolYearsSurviveAReopen() = runBlocking {
         val path = File(folder.root, "reopen.db").path
-        val db = Database.open(BundledSQLiteDriver(), path, Dispatchers.IO)
+        val db = Database.open(BundledSQLiteDriver(), path, Dispatchers.IO, DIMENSION)
         val now = Instant.ofEpochSecond(200)
         db.features.put(listOf(Features(key = "k", relaxed = 0.1, acoustic = 0.2, electronic = 0.3, instrumental = 0.4)), now)
         val f = db.features.all().getValue("k")
@@ -223,5 +223,9 @@ class StoreTest {
         assertEquals(1, original.suppressed.size)
         db.settings.set(SettingKeys.LAST_ERROR, "still usable")
         assertEquals("still usable", db.settings.get(SettingKeys.LAST_ERROR))
+    }
+
+    private companion object {
+        const val DIMENSION = 3
     }
 }

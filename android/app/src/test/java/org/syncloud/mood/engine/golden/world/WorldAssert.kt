@@ -12,12 +12,13 @@ import org.syncloud.mood.engine.model.PoolTrack
 import org.syncloud.mood.engine.model.Recommendation
 import org.syncloud.mood.engine.model.SongMeta
 import org.syncloud.mood.engine.time.Instants
+import org.syncloud.mood.engine.vector.Float16
 
 object WorldAssert {
 
-    private const val TOLERANCE = 1e-6
+    const val TOLERANCE = 1e-6
 
-    fun recommendations(label: String, expected: List<RecommendationRow>, actual: List<Recommendation>) {
+    fun recommendations(label: String, expected: List<RecommendationRow>, actual: List<Recommendation>, scoreTolerance: (RecommendationRow) -> Double = { TOLERANCE }) {
         assertEquals("$label recommendation uris", expected.map { it.uri }, actual.map { it.uri })
         for ((i, e) in expected.withIndex()) {
             val a = actual[i]
@@ -27,7 +28,7 @@ object WorldAssert {
             assertEquals("$at album", e.album, a.album)
             assertEquals("$at image", e.imageUrl, a.imageUrl)
             assertEquals("$at isrc", e.isrc, a.isrc)
-            assertEquals("$at score", e.score, a.score, TOLERANCE)
+            assertEquals("$at score", e.score, a.score, scoreTolerance(e))
             assertEquals("$at reason", e.reason, a.reason)
             assertEquals("$at run", e.runId, a.runId)
             assertEquals("$at position", e.position, a.position)
@@ -128,6 +129,10 @@ object WorldAssert {
     fun vector(label: String, expected: List<Float>, actual: FloatArray?) {
         assertArrayEquals(label, expected.toFloatArray(), actual ?: FloatArray(0), 0f)
         assertEquals("$label length", expected.size, actual?.size)
+    }
+
+    fun storedVector(label: String, expected: List<Float>, actual: FloatArray?) {
+        vector(label, expected.map { Float16.round(it) }, actual)
     }
 
     fun point(label: String, expected: PointRow, actual: Point) {

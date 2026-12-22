@@ -1,9 +1,9 @@
 package org.syncloud.mood.engine.store
 
-import org.syncloud.mood.engine.vector.VectorCodec
+import org.syncloud.mood.engine.vector.VectorFormat
 import java.time.Instant
 
-class VectorsTable(private val db: Database) {
+class VectorsTable(private val db: Database, private val format: VectorFormat) {
 
     suspend fun get(key: String): FloatArray? {
         val blob = db.read { connection ->
@@ -12,11 +12,11 @@ class VectorsTable(private val db: Database) {
                 if (st.step()) st.getBlob(0) else null
             }
         } ?: return null
-        return VectorCodec.decode(blob)
+        return format.decode(blob)
     }
 
     suspend fun put(key: String, model: String, vector: FloatArray, now: Instant) {
-        val blob = VectorCodec.encode(vector)
+        val blob = format.encode(vector)
         db.transaction { connection ->
             connection.prepare("INSERT OR IGNORE INTO vectors (key, vector, model, created_at) VALUES (?, ?, ?, ?)").use { st ->
                 st.bindText(1, key)

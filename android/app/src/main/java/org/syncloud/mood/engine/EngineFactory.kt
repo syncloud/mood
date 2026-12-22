@@ -55,7 +55,7 @@ class EngineFactory(
         require(dataDir.path.isNotEmpty()) { "a data directory is required" }
         return withContext(Dispatchers.IO) {
             if (!dataDir.isDirectory && !dataDir.mkdirs()) throw IllegalStateException("data dir: cannot create ${dataDir.path}")
-            Database.open(driver, File(dataDir, DATABASE_FILE).path, Dispatchers.IO)
+            Database.open(driver, File(dataDir, DATABASE_FILE).path, Dispatchers.IO, Embedder.DIMENSIONS)
         }
     }
 

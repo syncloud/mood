@@ -22,6 +22,7 @@ import org.syncloud.mood.engine.EngineFactory
 import org.syncloud.mood.engine.EngineTimeoutException
 import org.syncloud.mood.engine.ListenEvent
 import org.syncloud.mood.engine.MoodEngine
+import org.syncloud.mood.engine.analysis.Embedder
 import org.syncloud.mood.engine.config.Config
 import org.syncloud.mood.engine.cube.Axis
 import org.syncloud.mood.engine.log.SilentLog
@@ -98,7 +99,7 @@ class MoodEngineTest {
     }
 
     private suspend fun <T> database(block: suspend (Database) -> T): T {
-        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO)
+        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO, Embedder.DIMENSIONS)
         try {
             return block(db)
         } finally {

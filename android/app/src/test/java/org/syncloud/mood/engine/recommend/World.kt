@@ -111,6 +111,8 @@ class World(val db: Database, scope: CoroutineScope, options: Options = Options(
 
     companion object {
 
+        const val DIMENSION = 3
+
         fun spotifyTrack(id: String, name: String, artist: String, isrc: String): Track = Track(
             id = id,
             uri = "spotify:track:$id",
