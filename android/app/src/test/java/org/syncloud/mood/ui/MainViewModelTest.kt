@@ -1,0 +1,190 @@
+package org.syncloud.mood.ui
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.syncloud.mood.cube.PlatePoint
+import org.syncloud.mood.engine.model.NotConnectedException
+import org.syncloud.mood.host.EngineLauncher
+import org.syncloud.mood.settings.Settings
+import org.syncloud.mood.setup.LoginOutcome
+import org.syncloud.mood.setup.SetupProgress
+import org.syncloud.mood.setup.SetupStep
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class MainViewModelTest {
+
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val engines = LocalEngineLauncher(scope)
+
+    @Before
+    fun mainDispatcher() {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+    }
+
+    @After
+    fun stop() = runBlocking {
+        scope.coroutineContext.job.cancelAndJoin()
+        engines.close()
+        Dispatchers.resetMain()
+    }
+
+    private fun rig(launcher: EngineLauncher = engines): ViewModelFixture {
+        val rig = ViewModelFixture(folder.root, launcher, scope)
+        rig.settings.load()
+        rig.settings.save(Settings(CLIENT_ID))
+        rig.setup.load()
+        return rig
+    }
+
+    private suspend fun <T> eventually(block: suspend () -> T): T = withTimeout(TIMEOUT_MS) { block() }
+
+    @Test
+    fun theScreenWaitsForTheStoredSettings() = runBlocking {
+        val rig = ViewModelFixture(folder.root, engines, scope)
+        rig.model.start()
+        assertFalse(rig.model.loaded.value)
+
+        rig.settings.load()
+        assertFalse(rig.model.loaded.value)
+        rig.setup.load()
+
+        assertTrue(eventually { rig.model.loaded.first { it } })
+    }
+
+    @Test
+    fun theEngineIsFollowedOnlyOnceStarted() = runBlocking {
+        val rig = rig()
+        rig.host.start()
+        eventually { rig.host.await() }
+        assertNull(rig.model.ui.value.status)
+
+        rig.model.start()
+
+        val ui = eventually { rig.model.ui.first { it.status != null } }
+        assertFalse(ui.status!!.spotifyConnected)
+    }
+
+    @Test
+    fun logInHandsTheLinkOverOnce() = runBlocking {
+        val rig = rig()
+        rig.host.start()
+        rig.model.start()
+        rig.login.handle("syncloud-mood://login?error=access_denied")
+        assertEquals(LoginOutcome(false, "access_denied"), rig.model.login.value)
+
+        rig.model.logIn()
+
+        val ui = eventually { rig.model.ui.first { it.link.isNotBlank() && it.busy.isEmpty() } }
+        assertTrue(ui.link, ui.link.startsWith("https://accounts.spotify.com/authorize"))
+        assertNull(rig.model.login.value)
+        rig.model.linkOpened()
+        assertEquals("", rig.model.ui.value.link)
+    }
+
+    @Test
+    fun anEngineThatCannotStartIsExplainedOnLogIn() = runBlocking {
+        val rig = rig(FailingLauncher("The analysis models did not load: oom"))
+        rig.host.start()
+        rig.model.start()
+
+        rig.model.logIn()
+
+        val ui = eventually { rig.model.ui.first { it.message.isNotBlank() && it.busy.isEmpty() } }
+        assertEquals("The analysis models did not load: oom", ui.message)
+        assertEquals("", ui.link)
+        assertNull(ui.status)
+    }
+
+    @Test
+    fun aNewClientIdLogsOutAndResumesAtTheAndroidPackageStep() = runBlocking {
+        val rig = rig()
+        rig.setup.save(SetupProgress(SetupStep.DONE, finished = true))
+        rig.host.start()
+        rig.model.start()
+        rig.login.handle("syncloud-mood://login?error=access_denied")
+
+        rig.model.saveClientId(OTHER_CLIENT_ID)
+
+        eventually { rig.model.ui.first { it.busy.isEmpty() } }
+        assertEquals("", rig.model.ui.value.message)
+        assertEquals(OTHER_CLIENT_ID, rig.settings.current.clientId)
+        assertEquals(SetupProgress(SetupStep.ANDROID_PACKAGE), rig.setup.current)
+        assertNull(rig.model.login.value)
+    }
+
+    @Test
+    fun aMistypedClientIdIsExplained() = runBlocking {
+        val rig = rig()
+        rig.model.start()
+
+        rig.model.saveClientId("xyz")
+
+        val ui = eventually { rig.model.ui.first { it.message.isNotBlank() } }
+        assertEquals("Only digits and a to f. Copy it again.", ui.message)
+        assertEquals(CLIENT_ID, rig.settings.current.clientId)
+    }
+
+    @Test
+    fun oneTaskRunsAtATime() = runBlocking {
+        val rig = rig()
+        rig.model.start()
+
+        rig.model.logIn()
+        rig.model.saveClientId(OTHER_CLIENT_ID)
+
+        assertEquals("Asking for a Spotify login link…", rig.model.ui.value.busy)
+        assertEquals(CLIENT_ID, rig.settings.current.clientId)
+    }
+
+    @Test
+    fun likingWithoutTheSpotifyAppSaysSo() = runBlocking {
+        val rig = rig()
+        rig.model.start()
+
+        rig.model.toggleLike()
+
+        assertEquals("Spotify app not connected", rig.model.ui.value.message)
+        rig.model.dismissMessage()
+        assertEquals("", rig.model.ui.value.message)
+    }
+
+    @Test
+    fun playingWhileLoggedOutSaysWhy() = runBlocking {
+        val rig = rig()
+        rig.host.start()
+        rig.model.start()
+
+        rig.model.playCube(rig.model.face, PlatePoint(0.5f, 0.5f))
+
+        eventually { rig.model.cube.first { !it.loading } }
+        assertEquals(NotConnectedException().message, rig.model.ui.value.message)
+    }
+
+    private companion object {
+        const val CLIENT_ID = "0123456789abcdef0123456789abcdef"
+        const val OTHER_CLIENT_ID = "fedcba9876543210fedcba9876543210"
+        const val TIMEOUT_MS = 20_000L
+    }
+}

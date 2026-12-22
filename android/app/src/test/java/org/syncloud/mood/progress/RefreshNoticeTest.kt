@@ -1,0 +1,25 @@
+package org.syncloud.mood.progress
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.syncloud.mood.engine.recommend.Activity
+
+class RefreshNoticeTest {
+
+    @Test
+    fun noticeShowsTheSameProgressAsTheBadge() {
+        listOf(
+            NoticeCase("before the first status", Activity(), RefreshNotice("Updating your music", 0, 0), indeterminate = true),
+            NoticeCase("library sync", Activity("library"), RefreshNotice("Syncing your liked songs and playlists", 0, 0), indeterminate = true),
+            NoticeCase("candidate search", Activity("candidates"), RefreshNotice("Searching for new songs", 0, 0), indeterminate = true),
+            NoticeCase("analysis", Activity("analysis", 128, 450), RefreshNotice("Analysing previews 128/450", 128, 450), indeterminate = false),
+            NoticeCase("analysis overshoot", Activity("analysis", 460, 450), RefreshNotice("Analysing previews 460/450", 450, 450), indeterminate = false),
+            NoticeCase("analysis without a total", Activity("analysis"), RefreshNotice("Analysing previews", 0, 0), indeterminate = true),
+            NoticeCase("pool build", Activity("pool"), RefreshNotice("Building your recommendations", 0, 0), indeterminate = true),
+        ).forEach { case ->
+            val notice = RefreshNotice.of(case.activity)
+            assertEquals(case.name, case.expected, notice)
+            assertEquals(case.name, case.indeterminate, notice.indeterminate)
+        }
+    }
+}
