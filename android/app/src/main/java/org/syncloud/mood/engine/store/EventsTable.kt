@@ -23,6 +23,20 @@ class EventsTable(private val db: Database) {
         }
     }
 
+    suspend fun prune(kinds: List<String>, before: Instant): Long {
+        if (kinds.isEmpty()) return 0
+        val marks = kinds.joinToString(", ") { "?" }
+        return db.transaction { connection ->
+            RowChanges.counted(connection) {
+                connection.prepare("DELETE FROM events WHERE kind IN ($marks) AND at < ?").use { st ->
+                    kinds.forEachIndexed { i, kind -> st.bindText(i + 1, kind) }
+                    st.bindLong(kinds.size + 1, before.toEpochMilli())
+                    st.step()
+                }
+            }
+        }
+    }
+
     suspend fun all(): List<Event> = db.read { connection ->
         connection.prepare("SELECT uri, name, artist, kind, position_ms, duration_ms, at FROM events ORDER BY at").use { st ->
             val out = mutableListOf<Event>()

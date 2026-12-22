@@ -24,6 +24,7 @@ import org.syncloud.mood.engine.cube.Point
 import org.syncloud.mood.engine.cube.Satisfy
 import org.syncloud.mood.engine.cube.Selection
 import org.syncloud.mood.engine.cube.SongRef
+import org.syncloud.mood.engine.golden.world.WorldFiles
 import org.syncloud.mood.engine.log.SilentLog
 import org.syncloud.mood.engine.model.Event
 import org.syncloud.mood.engine.model.Features
@@ -211,7 +212,7 @@ class CubeGoldenTest {
         }
     }
 
-    private fun open(name: String): Database = Database.open(BundledSQLiteDriver(), File(folder.newFolder(name), "mood.db").path, Dispatchers.IO)
+    private fun open(name: String): Database = Database.open(BundledSQLiteDriver(), File(folder.newFolder(name), "mood.db").path, Dispatchers.IO, WorldFiles.DIMENSION)
 
     private fun point(row: PointRow): Point = Point(
         uri = row.uri,

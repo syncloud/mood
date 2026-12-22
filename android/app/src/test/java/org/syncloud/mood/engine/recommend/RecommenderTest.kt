@@ -1,6 +1,7 @@
 package org.syncloud.mood.engine.recommend
 
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.execSQL
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,10 +27,12 @@ import org.syncloud.mood.engine.model.Event
 import org.syncloud.mood.engine.model.EventKinds
 import org.syncloud.mood.engine.model.PoolTrack
 import org.syncloud.mood.engine.spotify.SpotifyApiException
+import org.syncloud.mood.engine.storage.Housekeeping
 import org.syncloud.mood.engine.store.Database
 import org.syncloud.mood.engine.store.SettingKeys
 import java.io.File
 import java.time.Duration
+import java.time.Instant
 
 class RecommenderTest {
 
@@ -42,7 +45,7 @@ class RecommenderTest {
 
     @Before
     fun open() {
-        db = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO)
+        db = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO, World.DIMENSION)
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         w = World(db, scope)
     }
@@ -268,5 +271,34 @@ class RecommenderTest {
         assertFalse("stale pool song kept: $uris", "spotify:track:stale" in uris)
         assertTrue("recent pool song dropped: $uris", "spotify:track:recent" in uris)
         assertTrue("run added nothing: $uris", "spotify:track:mind" in uris)
+    }
+
+    @Test
+    fun aRunCleansUpStorageAfterItsPoolIsStored() = runBlocking {
+        w.seedRadioheadScenario()
+        w.db.events.add(listOf(Event("spotify:track:old", "Old", "Gone Band", EventKinds.PLAY, 0, 0, w.now.minus(Duration.ofDays(400)))))
+        w.db.vectors.markFailed("deezer:404", "no preview", w.now.minus(Duration.ofDays(400)))
+
+        w.engine.runOrWait()
+
+        assertTrue(w.db.events.all().none { it.uri == "spotify:track:old" })
+        assertFalse(w.db.vectors.failedSince("deezer:404", Instant.EPOCH))
+        assertEquals(Housekeeping.VECTORS_FLOAT16, w.db.settings.get(SettingKeys.VECTOR_FORMAT))
+        assertEquals(Housekeeping.LAYOUT, w.db.settings.get(SettingKeys.DATABASE_LAYOUT))
+        assertEquals(w.db.vectors.count(), w.meter.stats.value?.songs)
+        val steps = setOf("pool updated", "storage pruned", "storage compacted", "recommendation run finished")
+        assertEquals(steps.toList(), w.log.at(RecordingLog.INFO).map { it.message }.filter { it in steps })
+    }
+
+    @Test
+    fun aFailedCleanupFailsTheRunAndSaysSo() = runBlocking {
+        w.seedRadioheadScenario()
+        db.read { it.execSQL("ALTER TABLE vector_failures RENAME COLUMN failed_at TO lost_at") }
+
+        val error = runCatching { w.engine.runOrWait() }.exceptionOrNull()
+
+        assertTrue("${error?.message}", error?.message.orEmpty().startsWith("clean up storage: "))
+        assertEquals(error!!.message, w.db.settings.get(SettingKeys.LAST_ERROR))
+        assertTrue("the playlist was written before the cleanup", w.spotify.replaced.getValue("pl1").isNotEmpty())
     }
 }

@@ -26,6 +26,15 @@ class FeaturesTable(private val db: Database) {
         }
     }
 
+    suspend fun pruneCached(before: Instant): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare(PRUNE_CACHED).use { st ->
+                st.bindLong(1, before.epochSecond)
+                st.step()
+            }
+        }
+    }
+
     suspend fun all(): MutableMap<String, Features> = db.read { connection ->
         connection.prepare("SELECT key, relaxed, aggressive, happy, sad, danceability, acoustic, electronic, instrumental FROM features").use { st ->
             val out = LinkedHashMap<String, Features>()
@@ -45,5 +54,10 @@ class FeaturesTable(private val db: Database) {
             }
             out
         }
+    }
+
+    private companion object {
+        const val PRUNE_CACHED = "DELETE FROM features WHERE created_at < ? " +
+            "AND key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool)"
     }
 }

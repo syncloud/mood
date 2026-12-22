@@ -32,6 +32,8 @@ import org.syncloud.mood.engine.spotify.Pkce
 import org.syncloud.mood.engine.spotify.SpotifyClient
 import org.syncloud.mood.engine.spotify.SpotifyOAuth
 import org.syncloud.mood.engine.spotify.TokenSource
+import org.syncloud.mood.engine.storage.Housekeeping
+import org.syncloud.mood.engine.storage.StorageMeter
 import org.syncloud.mood.engine.store.Database
 import org.syncloud.mood.engine.store.SettingKeys
 import org.syncloud.mood.engine.textkey.Whitespace
@@ -55,7 +57,7 @@ class EngineFactory(
         require(dataDir.path.isNotEmpty()) { "a data directory is required" }
         return withContext(Dispatchers.IO) {
             if (!dataDir.isDirectory && !dataDir.mkdirs()) throw IllegalStateException("data dir: cannot create ${dataDir.path}")
-            Database.open(driver, File(dataDir, DATABASE_FILE).path, Dispatchers.IO)
+            Database.open(driver, File(dataDir, DATABASE_FILE).path, Dispatchers.IO, Embedder.DIMENSIONS)
         }
     }
 
@@ -100,6 +102,7 @@ class EngineFactory(
             analysisWorkers = config.analysisWorkers,
         )
         val warmup = CubeWarmup(cube, scope, log)
+        val meter = StorageMeter(db)
         val recommender = Recommender(
             db = db,
             sync = LibrarySync(spotify, db.library, options.libraryLimit, now, log),
@@ -113,6 +116,7 @@ class EngineFactory(
                 PlaylistTarget(options.playlistName, PlaylistWriter.DISCOVER_DESCRIPTION, SettingKeys.PLAYLIST_ID, SettingKeys.PLAYLIST_URI),
                 log,
             ),
+            housekeeping = Housekeeping(db, options, meter, { file -> file.usableSpace }, log),
             progress = Progress(),
             options = options,
             scope = scope,
@@ -129,6 +133,7 @@ class EngineFactory(
             pkce = Pkce(random),
             recommender = recommender,
             cube = cube,
+            meter = meter,
             scope = scope,
             requestTimeout = config.requestTimeout,
             now = now,

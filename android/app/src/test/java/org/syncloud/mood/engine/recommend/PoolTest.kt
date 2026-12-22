@@ -28,7 +28,7 @@ class PoolTest {
 
     @Before
     fun open() {
-        db = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO)
+        db = Database.open(BundledSQLiteDriver(), File(folder.newFolder(), "mood.db").path, Dispatchers.IO, World.DIMENSION)
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     }
 

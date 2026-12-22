@@ -16,4 +16,7 @@ data class Options(
     val poolSize: Int = 450,
     val poolMaxRows: Int = 2000,
     val poolMaxAge: Duration = Duration.ofDays(30),
+    val retention: Duration = Duration.ofDays(365),
+    val vectorConversionBatch: Int = 500,
+    val vacuumReserveBytes: Long = 64L * 1024 * 1024,
 )

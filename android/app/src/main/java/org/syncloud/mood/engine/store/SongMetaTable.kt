@@ -38,4 +38,18 @@ class SongMetaTable(private val db: Database) {
     suspend fun clear() {
         db.read { connection -> connection.prepare("DELETE FROM song_meta").use { it.step() } }
     }
+
+    suspend fun pruneCached(before: Instant): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare(PRUNE_CACHED).use { st ->
+                st.bindLong(1, before.epochSecond)
+                st.step()
+            }
+        }
+    }
+
+    private companion object {
+        const val PRUNE_CACHED = "DELETE FROM song_meta WHERE checked_at < ? " +
+            "AND uri NOT IN (SELECT uri FROM library) AND uri NOT IN (SELECT uri FROM pool)"
+    }
 }

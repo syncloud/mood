@@ -34,7 +34,7 @@ class LibrarySyncTest {
 
     @Before
     fun open() {
-        db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO)
+        db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO, World.DIMENSION)
     }
 
     @After

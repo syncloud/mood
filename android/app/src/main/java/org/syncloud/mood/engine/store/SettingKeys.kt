@@ -8,4 +8,6 @@ object SettingKeys {
     const val NOW_URI = "now_playlist_uri"
     const val SONG_META_VERSION = "song_meta_version"
     const val CLIENT_ID = "spotify_client_id"
+    const val VECTOR_FORMAT = "vector_format"
+    const val DATABASE_LAYOUT = "database_layout"
 }

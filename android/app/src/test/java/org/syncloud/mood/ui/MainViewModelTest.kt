@@ -182,6 +182,20 @@ class MainViewModelTest {
         assertEquals(NotConnectedException().message, rig.model.ui.value.message)
     }
 
+    @Test
+    fun storageIsShownOnceMeasured() = runBlocking {
+        val rig = rig()
+        rig.host.start()
+        eventually { rig.host.await() }
+        rig.model.start()
+        assertNull(rig.model.ui.value.storage)
+
+        rig.model.measureStorage()
+
+        val ui = eventually { rig.model.ui.first { it.storage != null } }
+        assertEquals(0L, ui.storage!!.songs)
+    }
+
     private companion object {
         const val CLIENT_ID = "0123456789abcdef0123456789abcdef"
         const val OTHER_CLIENT_ID = "fedcba9876543210fedcba9876543210"

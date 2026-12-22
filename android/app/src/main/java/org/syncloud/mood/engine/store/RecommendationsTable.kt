@@ -27,6 +27,16 @@ class RecommendationsTable(private val db: Database) {
         }
     }
 
+    suspend fun keepRun(runId: String, since: Instant): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare("DELETE FROM recommendations WHERE run_id <> ? AND created_at < ?").use { st ->
+                st.bindText(1, runId)
+                st.bindLong(2, since.epochSecond)
+                st.step()
+            }
+        }
+    }
+
     suspend fun all(): List<Recommendation> = db.read { connection ->
         connection.prepare("SELECT $COLUMNS FROM recommendations").use { st ->
             val out = mutableListOf<Recommendation>()

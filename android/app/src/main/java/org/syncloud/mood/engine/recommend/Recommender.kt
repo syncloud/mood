@@ -18,6 +18,7 @@ import org.syncloud.mood.engine.model.LibraryTrack
 import org.syncloud.mood.engine.model.PoolTrack
 import org.syncloud.mood.engine.model.Recommendation
 import org.syncloud.mood.engine.random.Pcg
+import org.syncloud.mood.engine.storage.Housekeeping
 import org.syncloud.mood.engine.store.Database
 import org.syncloud.mood.engine.store.SettingKeys
 import org.syncloud.mood.engine.time.Instants
@@ -32,6 +33,7 @@ class Recommender(
     private val deezerResolver: DeezerResolver,
     private val spotifyResolver: SpotifyResolver,
     private val playlist: PlaylistWriter,
+    private val housekeeping: Housekeeping,
     private val progress: Progress,
     private val options: Options,
     private val scope: CoroutineScope,
@@ -169,8 +171,14 @@ class Recommender(
         db.recommendations.save(finalized.recommendations)
         val pool = finalized.pool + extendPool(scored, exclusions, finalized.pool, options.poolSize - finalized.pool.size)
         db.pool.upsert(pool, at)
-        val pruned = db.pool.prune(at.minus(options.poolMaxAge), options.poolMaxRows)
-        log.info("pool updated", "added", pool.size, "pruned", pruned)
+        log.info("pool updated", "added", pool.size)
+        try {
+            housekeeping.clean(at, runId)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw Failures.wrap("clean up storage", e)
+        }
     }
 
     private suspend fun extendPool(scored: List<Candidate>, exclusions: Exclusions, taken: List<PoolTrack>, limit: Int): List<PoolTrack> {

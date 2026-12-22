@@ -66,7 +66,7 @@ class StoreGoldenTest {
 
     @Test
     fun aFreshDatabaseHasTheRecordedSchema() = runBlocking {
-        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "fresh.db").path, Dispatchers.IO)
+        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "fresh.db").path, Dispatchers.IO, WorldFiles.DIMENSION)
         try {
             assertEquals(fixture.schema, Rows.schema(db))
         } finally {
@@ -80,14 +80,14 @@ class StoreGoldenTest {
         WorldFiles.copyDatabase(path)
         val at = Instants.parse("2026-12-21T12:30:00Z")
         val added = Event("spotify:track:kotlin", "Kotlin Song", "Kotlin Band", EventKinds.LIKE, 1000, 200000, at)
-        val first = Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO)
+        val first = Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO, WorldFiles.DIMENSION)
         try {
             first.events.add(listOf(added))
             first.settings.set(SettingKeys.LAST_ERROR, "")
         } finally {
             first.close()
         }
-        val second = Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO)
+        val second = Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO, WorldFiles.DIMENSION)
         try {
             val events = second.events.all()
             assertEquals(fixture.events.size + 1, events.size)
@@ -103,6 +103,6 @@ class StoreGoldenTest {
     private fun openCopy(): Database {
         val path = File(folder.root, "mood.db")
         WorldFiles.copyDatabase(path)
-        return Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO)
+        return Database.open(BundledSQLiteDriver(), path.path, Dispatchers.IO, WorldFiles.DIMENSION)
     }
 }

@@ -6,6 +6,8 @@ import java.io.File
 
 object WorldFiles {
 
+    const val DIMENSION = 8
+
     fun <T> load(name: String, strategy: DeserializationStrategy<T>): T = EngineJson.json.decodeFromString(strategy, text(name))
 
     fun copyDatabase(target: File) {

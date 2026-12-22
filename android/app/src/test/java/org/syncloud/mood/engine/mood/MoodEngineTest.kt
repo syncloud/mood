@@ -13,6 +13,7 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -22,6 +23,7 @@ import org.syncloud.mood.engine.EngineFactory
 import org.syncloud.mood.engine.EngineTimeoutException
 import org.syncloud.mood.engine.ListenEvent
 import org.syncloud.mood.engine.MoodEngine
+import org.syncloud.mood.engine.analysis.Embedder
 import org.syncloud.mood.engine.config.Config
 import org.syncloud.mood.engine.cube.Axis
 import org.syncloud.mood.engine.log.SilentLog
@@ -98,7 +100,7 @@ class MoodEngineTest {
     }
 
     private suspend fun <T> database(block: suspend (Database) -> T): T {
-        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO)
+        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO, Embedder.DIMENSIONS)
         try {
             return block(db)
         } finally {
@@ -290,5 +292,17 @@ class MoodEngineTest {
 
         assertTrue("$error", error is EngineTimeoutException)
         assertEquals("This took too long, please try again", error!!.message)
+    }
+
+    @Test
+    fun storageIsMeasuredOnRequest() = runBlocking {
+        val engine = start("")
+        assertNull(engine.storage.value)
+
+        val stats = engine.measureStorage()
+
+        assertEquals(0L, stats.songs)
+        assertTrue("${stats.bytes}", stats.bytes > 0)
+        assertEquals(stats, engine.storage.value)
     }
 }

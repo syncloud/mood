@@ -27,6 +27,8 @@ import org.syncloud.mood.engine.recommend.Progress
 import org.syncloud.mood.engine.recommend.Recommender
 import org.syncloud.mood.engine.recommend.SpotifyResolver
 import org.syncloud.mood.engine.recommend.VectorCache
+import org.syncloud.mood.engine.storage.Housekeeping
+import org.syncloud.mood.engine.storage.StorageMeter
 import org.syncloud.mood.engine.store.Database
 import org.syncloud.mood.engine.store.SettingKeys
 import org.syncloud.mood.engine.time.Instants
@@ -60,7 +62,8 @@ class RunGoldenTest {
         val start = Instants.parse(fixture.now)
         assertEquals(listOf(0L, 26L), fixture.runs.map { it.advanceHours })
         assertTrue(fixture.runs.all { it.recommendations.isNotEmpty() && it.pool.isNotEmpty() && it.vectors.isNotEmpty() })
-        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO)
+        assertTrue(fixture.world.previews.all { it.vector.size == WorldFiles.DIMENSION })
+        val db = Database.open(BundledSQLiteDriver(), File(folder.root, "mood.db").path, Dispatchers.IO, WorldFiles.DIMENSION)
         try {
             for (kv in fixture.world.settings) db.settings.set(kv.key, kv.value)
             db.events.add(fixture.world.events.map { Event(it.uri, it.name, it.artist, it.kind, it.positionMs, it.durationMs, Instants.parse(it.at)) })
@@ -97,6 +100,7 @@ class RunGoldenTest {
                     PlaylistTarget(options.playlistName, PlaylistWriter.DISCOVER_DESCRIPTION, SettingKeys.PLAYLIST_ID, SettingKeys.PLAYLIST_URI),
                     SilentLog,
                 ),
+                housekeeping = Housekeeping(db, options, StorageMeter(db), { Long.MAX_VALUE }, SilentLog),
                 progress = Progress(),
                 options = options,
                 scope = scope,
@@ -121,19 +125,30 @@ class RunGoldenTest {
                 assertEquals("$label playlist ids", expected.playlists.map { it.id }, replaced.keys.sorted())
                 for (playlist in expected.playlists) assertEquals("$label playlist ${playlist.id}", playlist.uris, replaced.getValue(playlist.id))
                 assertEquals("$label created", expected.created, spotify.created())
-                WorldAssert.recommendations(label, expected.recommendations, db.recommendations.all())
+                val runId = Instants.rfc3339Nano(current)
+                WorldAssert.recommendations(label, expected.recommendations, db.recommendations.all()) { row ->
+                    if (index > 0 && row.runId == runId) FLOAT16_SCORE_TOLERANCE else WorldAssert.TOLERANCE
+                }
                 WorldAssert.pool(label, expected.pool, db.pool.all())
                 WorldAssert.library(label, expected.library, db.library.all())
                 assertEquals("$label vector keys", expected.vectors.map { it.key }, Rows.keys(db, "SELECT key FROM vectors ORDER BY key"))
-                for (v in expected.vectors) WorldAssert.vector("$label vector ${v.key}", v.vector, db.vectors.get(v.key))
+                for (v in expected.vectors) WorldAssert.storedVector("$label vector ${v.key}", v.vector, db.vectors.get(v.key))
                 assertEquals("$label failures", expected.failures, Rows.keys(db, "SELECT key FROM vector_failures ORDER BY key"))
                 WorldAssert.mbidRows(label, expected.mbids, Rows.mbids(db))
-                assertEquals("$label settings", expected.settings, Rows.settings(db))
+                assertEquals("$label settings", (expected.settings + STORAGE_SETTINGS).sortedBy { it.key }, Rows.settings(db))
                 assertEquals("$label musicbrainz calls", expected.musicbrainzCalls, musicBrainz.calls.get())
                 assertEquals("$label embed calls", expected.embedCalls, embedder.calls.get())
             }
         } finally {
             db.close()
         }
+    }
+
+    private companion object {
+        const val FLOAT16_SCORE_TOLERANCE = 5e-5
+        val STORAGE_SETTINGS = listOf(
+            KeyValue(SettingKeys.DATABASE_LAYOUT, Housekeeping.LAYOUT),
+            KeyValue(SettingKeys.VECTOR_FORMAT, Housekeeping.VECTORS_FLOAT16),
+        )
     }
 }

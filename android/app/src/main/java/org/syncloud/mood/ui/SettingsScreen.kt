@@ -16,6 +16,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,10 +24,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.syncloud.mood.engine.EngineStatus
+import org.syncloud.mood.engine.storage.StorageStats
 import org.syncloud.mood.host.HostStage
 import org.syncloud.mood.host.HostStatus
 import org.syncloud.mood.settings.AppIdentity
@@ -50,6 +53,7 @@ fun SettingsScreen(
     val problem = ClientIdCheck.problem(clientId)
     val idle = ui.busy.isEmpty()
     val ready = host.stage == HostStage.READY
+    LaunchedEffect(ready) { if (ready) viewModel.measureStorage() }
 
     Column(
         modifier = Modifier
@@ -79,6 +83,7 @@ fun SettingsScreen(
             enabled = idle && ready && ClientIdCheck.valid(clientId) && clientId != settings.clientId,
         ) { Text("Save") }
         LoginLines(ui.status)
+        StorageLine(ui.storage)
 
         HorizontalDivider()
         Text("Setup", style = MaterialTheme.typography.titleMedium)
@@ -105,6 +110,16 @@ private fun SetupRow(entry: SetupEntry, onCopy: () -> Unit) {
             Text(entry.value.ifBlank { "unknown" }, style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace)
         }
         TextButton(onClick = onCopy, enabled = entry.value.isNotBlank()) { Text("Copy") }
+    }
+}
+
+@Composable
+private fun StorageLine(stats: StorageStats?) {
+    if (stats == null) return
+    val locale = LocalConfiguration.current.locales[0]
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("Storage", style = MaterialTheme.typography.bodyMedium)
+        Text(StorageText.of(stats, locale), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

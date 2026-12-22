@@ -7,11 +7,13 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.syncloud.mood.engine.vector.VectorFormat
 
 class Database private constructor(
     private val connection: SQLiteConnection,
     val path: String,
     private val io: CoroutineDispatcher,
+    format: VectorFormat,
 ) {
 
     private val lock = Mutex()
@@ -19,7 +21,7 @@ class Database private constructor(
 
     val settings = SettingsTable(this)
     val tokens = TokensTable(this)
-    val vectors = VectorsTable(this)
+    val vectors = VectorsTable(this, format)
     val library = LibraryTable(this)
     val events = EventsTable(this)
     val recommendations = RecommendationsTable(this)
@@ -27,6 +29,7 @@ class Database private constructor(
     val pool = PoolTable(this)
     val songMeta = SongMetaTable(this)
     val mbids = MbidsTable(this)
+    val space = FileSpace(this)
 
     suspend fun <T> read(block: (SQLiteConnection) -> T): T = lock.withLock {
         check(!closed) { "database $path is closed" }
@@ -59,14 +62,19 @@ class Database private constructor(
 
     companion object {
 
+        const val PAGE_SIZE = 8192
+
         private val pragmas = listOf(
             "PRAGMA busy_timeout = 10000",
+            "PRAGMA page_size = $PAGE_SIZE",
+            "PRAGMA auto_vacuum = INCREMENTAL",
             "PRAGMA journal_mode = WAL",
             "PRAGMA synchronous = NORMAL",
             "PRAGMA temp_store = MEMORY",
         )
 
-        fun open(driver: SQLiteDriver, path: String, io: CoroutineDispatcher): Database {
+        fun open(driver: SQLiteDriver, path: String, io: CoroutineDispatcher, dimension: Int): Database {
+            require(dimension > 0) { "vector dimension must be positive, got $dimension" }
             val connection = try {
                 driver.open(path)
             } catch (e: Exception) {
@@ -79,7 +87,7 @@ class Database private constructor(
                 connection.close()
                 throw IllegalStateException("create schema in $path: ${e.message}", e)
             }
-            return Database(connection, path, io)
+            return Database(connection, path, io, VectorFormat(dimension))
         }
     }
 }

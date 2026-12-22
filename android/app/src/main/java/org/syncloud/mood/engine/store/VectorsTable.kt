@@ -1,9 +1,10 @@
 package org.syncloud.mood.engine.store
 
 import org.syncloud.mood.engine.vector.VectorCodec
+import org.syncloud.mood.engine.vector.VectorFormat
 import java.time.Instant
 
-class VectorsTable(private val db: Database) {
+class VectorsTable(private val db: Database, private val format: VectorFormat) {
 
     suspend fun get(key: String): FloatArray? {
         val blob = db.read { connection ->
@@ -12,11 +13,11 @@ class VectorsTable(private val db: Database) {
                 if (st.step()) st.getBlob(0) else null
             }
         } ?: return null
-        return VectorCodec.decode(blob)
+        return format.decode(blob)
     }
 
     suspend fun put(key: String, model: String, vector: FloatArray, now: Instant) {
-        val blob = VectorCodec.encode(vector)
+        val blob = format.encode(vector)
         db.transaction { connection ->
             connection.prepare("INSERT OR IGNORE INTO vectors (key, vector, model, created_at) VALUES (?, ?, ?, ?)").use { st ->
                 st.bindText(1, key)
@@ -38,6 +39,41 @@ class VectorsTable(private val db: Database) {
             }
             connection.prepare("DELETE FROM vector_failures WHERE key = ?").use { st ->
                 st.bindText(1, key)
+                st.step()
+            }
+        }
+    }
+
+    suspend fun count(): Long = db.read { connection ->
+        connection.prepare("SELECT COUNT(*) FROM vectors").use { st ->
+            st.step()
+            st.getLong(0)
+        }
+    }
+
+    suspend fun convertSingles(limit: Int): Int = db.transaction { connection ->
+        val rows = connection.prepare("SELECT rowid, vector FROM vectors WHERE length(vector) = ? LIMIT ?").use { st ->
+            st.bindLong(1, format.singleBytes.toLong())
+            st.bindLong(2, limit.toLong())
+            val out = mutableListOf<Pair<Long, ByteArray>>()
+            while (st.step()) out += Pair(st.getLong(0), st.getBlob(1))
+            out
+        }
+        connection.prepare("UPDATE vectors SET vector = ? WHERE rowid = ?").use { st ->
+            for ((rowid, blob) in rows) {
+                st.reset()
+                st.bindBlob(1, format.encode(VectorCodec.decode(blob)))
+                st.bindLong(2, rowid)
+                st.step()
+            }
+        }
+        rows.size
+    }
+
+    suspend fun pruneCached(before: Instant): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare(PRUNE_CACHED).use { st ->
+                st.bindLong(1, before.epochSecond)
                 st.step()
             }
         }
@@ -65,5 +101,19 @@ class VectorsTable(private val db: Database) {
             st.bindText(1, key)
             st.step() && st.getLong(0) >= since.epochSecond
         }
+    }
+
+    suspend fun pruneFailures(before: Instant): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare("DELETE FROM vector_failures WHERE failed_at < ?").use { st ->
+                st.bindLong(1, before.epochSecond)
+                st.step()
+            }
+        }
+    }
+
+    private companion object {
+        const val PRUNE_CACHED = "DELETE FROM vectors WHERE created_at < ? " +
+            "AND key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool) AND key NOT IN (SELECT uri FROM events)"
     }
 }
