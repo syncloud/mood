@@ -1,5 +1,6 @@
 package org.syncloud.mood.engine.store
 
+import org.syncloud.mood.engine.vector.VectorCodec
 import org.syncloud.mood.engine.vector.VectorFormat
 import java.time.Instant
 
@@ -43,6 +44,41 @@ class VectorsTable(private val db: Database, private val format: VectorFormat) {
         }
     }
 
+    suspend fun count(): Long = db.read { connection ->
+        connection.prepare("SELECT COUNT(*) FROM vectors").use { st ->
+            st.step()
+            st.getLong(0)
+        }
+    }
+
+    suspend fun convertSingles(limit: Int): Int = db.transaction { connection ->
+        val rows = connection.prepare("SELECT rowid, vector FROM vectors WHERE length(vector) = ? LIMIT ?").use { st ->
+            st.bindLong(1, format.singleBytes.toLong())
+            st.bindLong(2, limit.toLong())
+            val out = mutableListOf<Pair<Long, ByteArray>>()
+            while (st.step()) out += Pair(st.getLong(0), st.getBlob(1))
+            out
+        }
+        connection.prepare("UPDATE vectors SET vector = ? WHERE rowid = ?").use { st ->
+            for ((rowid, blob) in rows) {
+                st.reset()
+                st.bindBlob(1, format.encode(VectorCodec.decode(blob)))
+                st.bindLong(2, rowid)
+                st.step()
+            }
+        }
+        rows.size
+    }
+
+    suspend fun keepCached(rows: Int): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare(KEEP_CACHED).use { st ->
+                st.bindLong(1, rows.toLong())
+                st.step()
+            }
+        }
+    }
+
     suspend fun markFailed(key: String, reason: String, now: Instant) {
         db.transaction { connection ->
             connection.prepare("INSERT OR IGNORE INTO vector_failures (key, reason, failed_at) VALUES (?, ?, ?)").use { st ->
@@ -65,5 +101,20 @@ class VectorsTable(private val db: Database, private val format: VectorFormat) {
             st.bindText(1, key)
             st.step() && st.getLong(0) >= since.epochSecond
         }
+    }
+
+    suspend fun pruneFailures(before: Instant): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare("DELETE FROM vector_failures WHERE failed_at < ?").use { st ->
+                st.bindLong(1, before.epochSecond)
+                st.step()
+            }
+        }
+    }
+
+    private companion object {
+        const val KEEP_CACHED = "DELETE FROM vectors WHERE rowid IN (SELECT rowid FROM vectors " +
+            "WHERE key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool) AND key NOT IN (SELECT uri FROM events) " +
+            "ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET ?)"
     }
 }

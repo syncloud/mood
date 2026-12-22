@@ -29,6 +29,7 @@ class Database private constructor(
     val pool = PoolTable(this)
     val songMeta = SongMetaTable(this)
     val mbids = MbidsTable(this)
+    val space = FileSpace(this)
 
     suspend fun <T> read(block: (SQLiteConnection) -> T): T = lock.withLock {
         check(!closed) { "database $path is closed" }
@@ -61,8 +62,12 @@ class Database private constructor(
 
     companion object {
 
+        const val PAGE_SIZE = 8192
+
         private val pragmas = listOf(
             "PRAGMA busy_timeout = 10000",
+            "PRAGMA page_size = $PAGE_SIZE",
+            "PRAGMA auto_vacuum = INCREMENTAL",
             "PRAGMA journal_mode = WAL",
             "PRAGMA synchronous = NORMAL",
             "PRAGMA temp_store = MEMORY",

@@ -13,6 +13,15 @@ class MbidsTable(private val db: Database) : MbidCache {
         }
     }
 
+    suspend fun prune(before: Instant): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare("DELETE FROM mbids WHERE updated_at < ?").use { st ->
+                st.bindLong(1, before.epochSecond)
+                st.step()
+            }
+        }
+    }
+
     override suspend fun put(key: String, entry: MbidEntry) {
         db.transaction { connection ->
             connection.prepare("INSERT OR IGNORE INTO mbids (key, recording_mbid, artist_mbid, artist_name, updated_at) VALUES (?, ?, ?, ?, ?)").use { st ->

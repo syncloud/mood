@@ -1,6 +1,5 @@
 package org.syncloud.mood.engine.store
 
-import androidx.sqlite.SQLiteConnection
 import org.syncloud.mood.engine.model.PoolTrack
 import java.time.Instant
 
@@ -43,16 +42,16 @@ class PoolTable(private val db: Database) {
     }
 
     suspend fun prune(keepSince: Instant, maxRows: Int): Long = db.transaction { connection ->
-        val before = totalChanges(connection)
-        connection.prepare("DELETE FROM pool WHERE updated_at < ?").use { st ->
-            st.bindLong(1, keepSince.epochSecond)
-            st.step()
+        RowChanges.counted(connection) {
+            connection.prepare("DELETE FROM pool WHERE updated_at < ?").use { st ->
+                st.bindLong(1, keepSince.epochSecond)
+                st.step()
+            }
+            connection.prepare("DELETE FROM pool WHERE uri NOT IN (SELECT uri FROM pool ORDER BY updated_at DESC, rowid DESC LIMIT ?)").use { st ->
+                st.bindLong(1, maxRows.toLong())
+                st.step()
+            }
         }
-        connection.prepare("DELETE FROM pool WHERE uri NOT IN (SELECT uri FROM pool ORDER BY updated_at DESC, rowid DESC LIMIT ?)").use { st ->
-            st.bindLong(1, maxRows.toLong())
-            st.step()
-        }
-        totalChanges(connection) - before
     }
 
     suspend fun all(): List<PoolTrack> = db.read { connection ->
@@ -75,12 +74,6 @@ class PoolTable(private val db: Database) {
             out
         }
     }
-
-    private fun totalChanges(connection: SQLiteConnection): Long =
-        connection.prepare("SELECT total_changes()").use { st ->
-            st.step()
-            st.getLong(0)
-        }
 
     private companion object {
         const val INSERT = "INSERT OR IGNORE INTO pool (uri, name, artist, album, image_url, isrc, vector_key, via, updated_at, release_year) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"

@@ -27,6 +27,8 @@ import org.syncloud.mood.engine.recommend.Progress
 import org.syncloud.mood.engine.recommend.Recommender
 import org.syncloud.mood.engine.recommend.SpotifyResolver
 import org.syncloud.mood.engine.recommend.VectorCache
+import org.syncloud.mood.engine.storage.Housekeeping
+import org.syncloud.mood.engine.storage.StorageMeter
 import org.syncloud.mood.engine.store.Database
 import org.syncloud.mood.engine.store.SettingKeys
 import org.syncloud.mood.engine.time.Instants
@@ -98,6 +100,7 @@ class RunGoldenTest {
                     PlaylistTarget(options.playlistName, PlaylistWriter.DISCOVER_DESCRIPTION, SettingKeys.PLAYLIST_ID, SettingKeys.PLAYLIST_URI),
                     SilentLog,
                 ),
+                housekeeping = Housekeeping(db, options, StorageMeter(db), { Long.MAX_VALUE }, SilentLog),
                 progress = Progress(),
                 options = options,
                 scope = scope,
@@ -132,7 +135,7 @@ class RunGoldenTest {
                 for (v in expected.vectors) WorldAssert.storedVector("$label vector ${v.key}", v.vector, db.vectors.get(v.key))
                 assertEquals("$label failures", expected.failures, Rows.keys(db, "SELECT key FROM vector_failures ORDER BY key"))
                 WorldAssert.mbidRows(label, expected.mbids, Rows.mbids(db))
-                assertEquals("$label settings", expected.settings, Rows.settings(db))
+                assertEquals("$label settings", (expected.settings + STORAGE_SETTINGS).sortedBy { it.key }, Rows.settings(db))
                 assertEquals("$label musicbrainz calls", expected.musicbrainzCalls, musicBrainz.calls.get())
                 assertEquals("$label embed calls", expected.embedCalls, embedder.calls.get())
             }
@@ -143,5 +146,9 @@ class RunGoldenTest {
 
     private companion object {
         const val FLOAT16_SCORE_TOLERANCE = 5e-5
+        val STORAGE_SETTINGS = listOf(
+            KeyValue(SettingKeys.DATABASE_LAYOUT, Housekeeping.LAYOUT),
+            KeyValue(SettingKeys.VECTOR_FORMAT, Housekeeping.VECTORS_FLOAT16),
+        )
     }
 }

@@ -14,6 +14,8 @@ import org.syncloud.mood.engine.spotify.ExternalIds
 import org.syncloud.mood.engine.spotify.PlayHistory
 import org.syncloud.mood.engine.spotify.SavedTrack
 import org.syncloud.mood.engine.spotify.Track
+import org.syncloud.mood.engine.storage.Housekeeping
+import org.syncloud.mood.engine.storage.StorageMeter
 import org.syncloud.mood.engine.store.Database
 import org.syncloud.mood.engine.store.SettingKeys
 import java.time.Duration
@@ -27,6 +29,7 @@ class World(val db: Database, scope: CoroutineScope, options: Options = Options(
     val listenBrainz = FakeListenBrainz()
     val embedder = FakeEmbedder()
     val log = RecordingLog()
+    val meter = StorageMeter(db)
 
     @Volatile
     var now: Instant = Instant.parse("2026-12-17T12:00:00Z")
@@ -46,6 +49,7 @@ class World(val db: Database, scope: CoroutineScope, options: Options = Options(
             PlaylistTarget(options.playlistName, PlaylistWriter.DISCOVER_DESCRIPTION, SettingKeys.PLAYLIST_ID, SettingKeys.PLAYLIST_URI),
             log,
         ),
+        housekeeping = Housekeeping(db, options, meter, { Long.MAX_VALUE }, log),
         progress = Progress(),
         options = options,
         scope = scope,

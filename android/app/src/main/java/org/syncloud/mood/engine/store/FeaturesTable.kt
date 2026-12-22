@@ -26,6 +26,15 @@ class FeaturesTable(private val db: Database) {
         }
     }
 
+    suspend fun keepCached(rows: Int): Long = db.transaction { connection ->
+        RowChanges.counted(connection) {
+            connection.prepare(KEEP_CACHED).use { st ->
+                st.bindLong(1, rows.toLong())
+                st.step()
+            }
+        }
+    }
+
     suspend fun all(): MutableMap<String, Features> = db.read { connection ->
         connection.prepare("SELECT key, relaxed, aggressive, happy, sad, danceability, acoustic, electronic, instrumental FROM features").use { st ->
             val out = LinkedHashMap<String, Features>()
@@ -45,5 +54,11 @@ class FeaturesTable(private val db: Database) {
             }
             out
         }
+    }
+
+    private companion object {
+        const val KEEP_CACHED = "DELETE FROM features WHERE rowid IN (SELECT rowid FROM features " +
+            "WHERE key NOT IN (SELECT uri FROM library) AND key NOT IN (SELECT vector_key FROM pool) " +
+            "ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET ?)"
     }
 }
