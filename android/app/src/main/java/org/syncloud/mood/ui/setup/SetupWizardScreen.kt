@@ -38,6 +38,7 @@ import org.syncloud.mood.gl.GlRequester
 import org.syncloud.mood.player.ConnectionState
 import org.syncloud.mood.player.ConnectionStatus
 import org.syncloud.mood.settings.AppIdentity
+import org.syncloud.mood.settings.MainView
 import org.syncloud.mood.setup.ClientIdCheck
 import org.syncloud.mood.setup.LoginDiagnosis
 import org.syncloud.mood.setup.LoginOutcome
@@ -54,6 +55,7 @@ fun SetupWizardScreen(
     viewModel: MainViewModel,
     setup: SetupProgress,
     savedClientId: String,
+    mainView: MainView,
     status: EngineStatus?,
     host: HostStatus,
     connection: ConnectionStatus,
@@ -120,6 +122,7 @@ fun SetupWizardScreen(
                         onGo = viewModel::goToSetupStep,
                     )
                     SetupStep.SPOTIFY_APP -> SpotifyAppStep(connection, onConnectSpotify, viewModel::skipSpotifyApp, viewModel::goToSetupStep)
+                    SetupStep.CHOOSE_VIEW -> ChooseViewStep(mainView, viewModel::setMainView)
                     SetupStep.DONE -> DoneStep()
                 }
                 if (busy.isNotEmpty()) StepNote(busy)

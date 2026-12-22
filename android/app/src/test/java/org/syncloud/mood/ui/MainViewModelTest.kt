@@ -24,8 +24,10 @@ import org.junit.rules.TemporaryFolder
 import org.syncloud.mood.cube.PlatePoint
 import org.syncloud.mood.engine.model.NotConnectedException
 import org.syncloud.mood.host.EngineLauncher
+import org.syncloud.mood.settings.MainView
 import org.syncloud.mood.settings.Settings
 import org.syncloud.mood.setup.LoginOutcome
+import org.syncloud.mood.setup.SetupFacts
 import org.syncloud.mood.setup.SetupProgress
 import org.syncloud.mood.setup.SetupStep
 
@@ -194,6 +196,38 @@ class MainViewModelTest {
 
         val ui = eventually { rig.model.ui.first { it.storage != null } }
         assertEquals(0L, ui.storage!!.songs)
+    }
+
+    @Test
+    fun aViewChosenInTheWizardIsSavedAtOnceAndKept() = runBlocking {
+        val rig = rig()
+        rig.setup.save(SetupProgress(SetupStep.CHOOSE_VIEW))
+        rig.model.start()
+        assertEquals(MainView.CUBE, rig.model.settings.value.mainView)
+
+        rig.model.setMainView(MainView.CIRCLE)
+
+        assertEquals(Settings(CLIENT_ID, MainView.CIRCLE), rig.settings.current)
+        assertEquals(MainView.CIRCLE, rig.model.settings.value.mainView)
+        assertEquals(SetupProgress(SetupStep.CHOOSE_VIEW), rig.setup.current)
+
+        rig.model.setupNext(SetupFacts())
+        rig.model.setupNext(SetupFacts())
+
+        assertEquals(SetupProgress(SetupStep.DONE, finished = true), rig.setup.current)
+        assertEquals(Settings(CLIENT_ID, MainView.CIRCLE), rig.settings.current)
+    }
+
+    @Test
+    fun theCubeCanBeChosenBackBeforeFinishing() = runBlocking {
+        val rig = rig()
+        rig.setup.save(SetupProgress(SetupStep.CHOOSE_VIEW))
+        rig.model.start()
+
+        rig.model.setMainView(MainView.CIRCLE)
+        rig.model.setMainView(MainView.CUBE)
+
+        assertEquals(Settings(CLIENT_ID, MainView.CUBE), rig.model.settings.value)
     }
 
     private companion object {

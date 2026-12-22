@@ -8,5 +8,6 @@ enum class SetupStep {
     ANDROID_PACKAGE,
     LOGIN,
     SPOTIFY_APP,
+    CHOOSE_VIEW,
     DONE,
 }

@@ -88,6 +88,7 @@ private fun MainContent(viewModel: MainViewModel, identity: AppIdentity, log: En
                 viewModel = viewModel,
                 setup = setup,
                 savedClientId = settings.clientId,
+                mainView = settings.mainView,
                 status = ui.status,
                 host = host,
                 connection = connection,

@@ -39,7 +39,7 @@ data class SetupProgress(
         if (step == SetupStep.DEVELOPER) copy(step = SetupStep.CLIENT_ID, reusedApp = true) else this
 
     fun skipSpotifyApp(): SetupProgress =
-        if (step == SetupStep.SPOTIFY_APP) copy(step = SetupStep.DONE) else this
+        if (step == SetupStep.SPOTIFY_APP) copy(step = SetupStep.CHOOSE_VIEW) else this
 
     fun goTo(target: SetupStep): SetupProgress = copy(step = target, finished = false)
 
