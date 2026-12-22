@@ -13,6 +13,7 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -291,5 +292,17 @@ class MoodEngineTest {
 
         assertTrue("$error", error is EngineTimeoutException)
         assertEquals("This took too long, please try again", error!!.message)
+    }
+
+    @Test
+    fun storageIsMeasuredOnRequest() = runBlocking {
+        val engine = start("")
+        assertNull(engine.storage.value)
+
+        val stats = engine.measureStorage()
+
+        assertEquals(0L, stats.songs)
+        assertTrue("${stats.bytes}", stats.bytes > 0)
+        assertEquals(stats, engine.storage.value)
     }
 }

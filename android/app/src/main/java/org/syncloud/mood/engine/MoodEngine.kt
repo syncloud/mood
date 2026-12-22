@@ -27,6 +27,8 @@ import org.syncloud.mood.engine.recommend.Recommender
 import org.syncloud.mood.engine.spotify.Pkce
 import org.syncloud.mood.engine.spotify.SpotifyOAuth
 import org.syncloud.mood.engine.spotify.TokenSource
+import org.syncloud.mood.engine.storage.StorageMeter
+import org.syncloud.mood.engine.storage.StorageStats
 import org.syncloud.mood.engine.store.EventsTable
 import org.syncloud.mood.engine.store.SettingKeys
 import org.syncloud.mood.engine.store.SettingsTable
@@ -44,6 +46,7 @@ class MoodEngine(
     private val pkce: Pkce,
     private val recommender: Recommender,
     private val cube: CubeService,
+    private val meter: StorageMeter,
     private val scope: CoroutineScope,
     private val requestTimeout: Duration,
     private val now: () -> Instant,
@@ -55,6 +58,7 @@ class MoodEngine(
 
     val activity: StateFlow<Activity> = activityState.asStateFlow()
     val status: StateFlow<EngineStatus> = statusState.asStateFlow()
+    val storage: StateFlow<StorageStats?> = meter.stats
 
     suspend fun start(clientId: String) {
         setClientId(clientId)
@@ -79,6 +83,8 @@ class MoodEngine(
     }
 
     fun dimensions(): List<Dimension> = Dimensions.ALL
+
+    suspend fun measureStorage(): StorageStats = onEngine(requestTimeout) { meter.measure() }
 
     suspend fun startLogin(): String = onEngine(requestTimeout) {
         if (!oauth.configured()) throw InvalidRequestException("the Spotify client ID is not configured")

@@ -25,6 +25,7 @@ import org.syncloud.mood.cube.FaceChoice
 import org.syncloud.mood.cube.PlatePoint
 import org.syncloud.mood.host.EngineHost
 import org.syncloud.mood.host.EngineUnavailableException
+import org.syncloud.mood.host.HostStage
 import org.syncloud.mood.player.PlayerBridge
 import org.syncloud.mood.settings.MainView
 import org.syncloud.mood.settings.SettingsStore
@@ -90,6 +91,7 @@ class MainViewModel(
             return
         }
         viewModelScope.launch { engine.activity.collect { activityState.value = it } }
+        viewModelScope.launch { engine.storage.collect { stats -> state.update { it.copy(storage = stats) } } }
         engine.status.collect { status -> state.update { it.copy(status = status) } }
     }
 
@@ -105,6 +107,19 @@ class MainViewModel(
                 throw e
             } catch (e: Exception) {
                 cubeState.update { it.copy(error = describe(e)) }
+            }
+        }
+    }
+
+    fun measureStorage() {
+        if (engines.status.value.stage != HostStage.READY) return
+        viewModelScope.launch {
+            try {
+                engines.await().measureStorage()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                message(describe(e))
             }
         }
     }

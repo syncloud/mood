@@ -133,6 +133,7 @@ class EngineFactory(
             pkce = Pkce(random),
             recommender = recommender,
             cube = cube,
+            meter = meter,
             scope = scope,
             requestTimeout = config.requestTimeout,
             now = now,
