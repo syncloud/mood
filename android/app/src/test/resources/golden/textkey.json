@@ -1,0 +1,2094 @@
+{
+ "cases": [
+  {
+   "input": "Karma Police",
+   "title": "karmapolice",
+   "artist": "karmapolice"
+  },
+  {
+   "input": "Karma Police - Remastered 2017",
+   "title": "karmapolice",
+   "artist": "karmapoliceremastered2017"
+  },
+  {
+   "input": "Karma Police (feat. Someone)",
+   "title": "karmapolice",
+   "artist": "karmapolicefeatsomeone"
+  },
+  {
+   "input": "KARMA POLICE!",
+   "title": "karmapolice",
+   "artist": "karmapolice"
+  },
+  {
+   "input": "Karma Police [Live]",
+   "title": "karmapolice",
+   "artist": "karmapolicelive"
+  },
+  {
+   "input": "(Intro)",
+   "title": "intro",
+   "artist": "intro"
+  },
+  {
+   "input": "Miles Davis feat. John Coltrane",
+   "title": "milesdavis",
+   "artist": "milesdavis"
+  },
+  {
+   "input": "Кино",
+   "title": "кино",
+   "artist": "кино"
+  },
+  {
+   "input": "Группа крови",
+   "title": "группакрови",
+   "artist": "группакрови"
+  },
+  {
+   "input": "Stay With Me",
+   "title": "staywithme",
+   "artist": "staywithme"
+  },
+  {
+   "input": "Σ",
+   "title": "σ",
+   "artist": "σ"
+  },
+  {
+   "input": "ΟΔΥΣΣΕΑΣ",
+   "title": "οδυσσεασ",
+   "artist": "οδυσσεασ"
+  },
+  {
+   "input": "İstanbul",
+   "title": "istanbul",
+   "artist": "istanbul"
+  },
+  {
+   "input": "Straße",
+   "title": "straße",
+   "artist": "straße"
+  },
+  {
+   "input": "ǅemal",
+   "title": "ǆemal",
+   "artist": "ǆemal"
+  },
+  {
+   "input": "Ⅻ Song",
+   "title": "song",
+   "artist": "song"
+  },
+  {
+   "input": "١٢٣",
+   "title": "١٢٣",
+   "artist": "١٢٣"
+  },
+  {
+   "input": "𝐀𝐁𝐂 Song",
+   "title": "𝐀𝐁𝐂song",
+   "artist": "𝐀𝐁𝐂song"
+  },
+  {
+   "input": "😀 Smile",
+   "title": "smile",
+   "artist": "smile"
+  },
+  {
+   "input": "A - B",
+   "title": "ab",
+   "artist": "ab"
+  },
+  {
+   "input": "A\u000b-\u000bB",
+   "title": "ab",
+   "artist": "ab"
+  },
+  {
+   "input": "Title\r- x",
+   "title": "title",
+   "artist": "titlex"
+  },
+  {
+   "input": "Song - Live\nExtra",
+   "title": "songliveextra",
+   "artist": "songliveextra"
+  },
+  {
+   "input": "Song (Live",
+   "title": "songlive",
+   "artist": "songlive"
+  },
+  {
+   "input": "Song) (x]",
+   "title": "song",
+   "artist": "songx"
+  },
+  {
+   "input": "Feat. Someone",
+   "title": "featsomeone",
+   "artist": "featsomeone"
+  },
+  {
+   "input": "A FEAT. B",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "A ft B",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "A featuring B",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "A feat.B",
+   "title": "afeatb",
+   "artist": "afeatb"
+  },
+  {
+   "input": "Café del Mar",
+   "title": "cafédelmar",
+   "artist": "cafédelmar"
+  },
+  {
+   "input": "é",
+   "title": "e",
+   "artist": "e"
+  },
+  {
+   "input": "  ",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "(Intro)",
+   "title": "intro",
+   "artist": "intro"
+  },
+  {
+   "input": "[Live] - Remastered",
+   "title": "liveremastered",
+   "artist": "liveremastered"
+  },
+  {
+   "input": "x - y - z",
+   "title": "x",
+   "artist": "xyz"
+  },
+  {
+   "input": "A Ft. B",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "Ａｂｃ",
+   "title": "ａｂｃ",
+   "artist": "ａｂｃ"
+  },
+  {
+   "input": "Song\t-\tLive",
+   "title": "song",
+   "artist": "songlive"
+  },
+  {
+   "input": "Song  (feat. X) - Mix",
+   "title": "song",
+   "artist": "songfeatxmix"
+  },
+  {
+   "input": "Beyoncé feat. JAY-Z",
+   "title": "beyoncé",
+   "artist": "beyoncé"
+  },
+  {
+   "input": "AC/DC",
+   "title": "acdc",
+   "artist": "acdc"
+  },
+  {
+   "input": "Guns N' Roses",
+   "title": "gunsnroses",
+   "artist": "gunsnroses"
+  },
+  {
+   "input": "P!nk",
+   "title": "pnk",
+   "artist": "pnk"
+  },
+  {
+   "input": "Sigur Rós",
+   "title": "sigurrós",
+   "artist": "sigurrós"
+  },
+  {
+   "input": "Мумий Тролль feat. Земфира",
+   "title": "мумийтролль",
+   "artist": "мумийтролль"
+  },
+  {
+   "input": "Ｆeat",
+   "title": "ｆeat",
+   "artist": "ｆeat"
+  },
+  {
+   "input": "Σ\t\r é-ßß\r",
+   "title": "σéßß",
+   "artist": "σéßß"
+  },
+  {
+   "input": "Feat  Σ )é['ß)",
+   "title": "featσé",
+   "artist": "featσéß"
+  },
+  {
+   "input": "feat.)Σ'1\r(] ß ",
+   "title": "featσ1ß",
+   "artist": "featσ1ß"
+  },
+  {
+   "input": "\nБ\t1",
+   "title": "б1",
+   "artist": "б1"
+  },
+  {
+   "input": "1 \t.'Feat ",
+   "title": "1feat",
+   "artist": "1feat"
+  },
+  {
+   "input": "Feat ",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ΣББ",
+   "title": "σбб",
+   "artist": "σбб"
+  },
+  {
+   "input": "!( 'a ",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "\n\u000b[featuring",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "]')feat.\r- ",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "\tft\r",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "ft])(Бǅ\téafeat.((",
+   "title": "ftбǆéafeat",
+   "artist": "ftбǆéafeat"
+  },
+  {
+   "input": "][featuringfeaturingǅ'Feat \t",
+   "title": "featuringfeaturingǆfeat",
+   "artist": "featuringfeaturingǆfeat"
+  },
+  {
+   "input": "\té )\u000b)feat.'",
+   "title": "éfeat",
+   "artist": "éfeat"
+  },
+  {
+   "input": "ББ",
+   "title": "бб",
+   "artist": "бб"
+  },
+  {
+   "input": "[\ń",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "\u000b.ǅ!(ǅa",
+   "title": "ǆǆa",
+   "artist": "ǆǆa"
+  },
+  {
+   "input": "featuringБ[( \na!é",
+   "title": "featuringбaé",
+   "artist": "featuringбaé"
+  },
+  {
+   "input": "ß \r[",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "\n!ß) ",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "\té",
+   "title": "é",
+   "artist": "é"
+  },
+  {
+   "input": "\t\ń",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ß)ft\n!ft́1",
+   "title": "ßftft1",
+   "artist": "ßftft1"
+  },
+  {
+   "input": "ǅ'ǅa(ǅéΣ. ß",
+   "title": "ǆǆaǆéσß",
+   "artist": "ǆǆaǆéσß"
+  },
+  {
+   "input": " ft\tFeat \n",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "..feat.\t",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "feat.\nfeaturing-ßß -",
+   "title": "featfeaturingßß",
+   "artist": "featfeaturingßß"
+  },
+  {
+   "input": "1ft]Б́ !",
+   "title": "1ftб",
+   "artist": "1ftб"
+  },
+  {
+   "input": "\nFeat )\n-\u000b)\r[\n\u000b'",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "\u000ba",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "éǅ\u000b́[",
+   "title": "éǆ",
+   "artist": "éǆ"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "aǅfeat.11. \u000b(\u000bft",
+   "title": "aǆfeat11ft",
+   "artist": "aǆfeat11ft"
+  },
+  {
+   "input": "a1\u000b",
+   "title": "a1",
+   "artist": "a1"
+  },
+  {
+   "input": ".\r\n\r-.feat.a)' (",
+   "title": "feata",
+   "artist": "feata"
+  },
+  {
+   "input": ")!Feat ]ǅé -",
+   "title": "featǆé",
+   "artist": "featǆé"
+  },
+  {
+   "input": "[\u000bfeat.\u000b1 [']ft",
+   "title": "ft",
+   "artist": "feat1ft"
+  },
+  {
+   "input": "-\t",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": " feat...éa\t!\r!ftБ",
+   "title": "featéaftб",
+   "artist": "featéaftб"
+  },
+  {
+   "input": "1feat.ftFeat \u000ba",
+   "title": "1featftfeata",
+   "artist": "1featftfeata"
+  },
+  {
+   "input": "('ǅ\u000bБǅΣ-",
+   "title": "ǆбǆσ",
+   "artist": "ǆбǆσ"
+  },
+  {
+   "input": "Feat ́.́é .ßǅé",
+   "title": "featéßǆé",
+   "artist": "featéßǆé"
+  },
+  {
+   "input": "11 \u000b\u000bfeat.!a\nftΣǅ",
+   "title": "11feataftσǆ",
+   "artist": "11feataftσǆ"
+  },
+  {
+   "input": "\r",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "'ǅ'!.(",
+   "title": "ǆ",
+   "artist": "ǆ"
+  },
+  {
+   "input": "é\t ",
+   "title": "é",
+   "artist": "é"
+  },
+  {
+   "input": "  ",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": ")1",
+   "title": "1",
+   "artist": "1"
+  },
+  {
+   "input": "' ǅ",
+   "title": "ǆ",
+   "artist": "ǆ"
+  },
+  {
+   "input": "(ft́ß",
+   "title": "ftß",
+   "artist": "ftß"
+  },
+  {
+   "input": ".feat.\u000b  ",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "featuringFeat \r",
+   "title": "featuringfeat",
+   "artist": "featuringfeat"
+  },
+  {
+   "input": "́ßft́featuring..\r( ftfeat.",
+   "title": "ßftfeaturingftfeat",
+   "artist": "ßftfeaturingftfeat"
+  },
+  {
+   "input": "[.",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "Feat a1",
+   "title": "feata1",
+   "artist": "feata1"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "]́ featuring\nFeat ",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "featuring",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "\tǅ \n",
+   "title": "ǆ",
+   "artist": "ǆ"
+  },
+  {
+   "input": "Feat feat.",
+   "title": "featfeat",
+   "artist": "featfeat"
+  },
+  {
+   "input": ")(-!]",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "é']!Б\t\u000bfeat.Feat ",
+   "title": "éбfeatfeat",
+   "artist": "éбfeatfeat"
+  },
+  {
+   "input": "(1)'1-'\u000b",
+   "title": "1",
+   "artist": "11"
+  },
+  {
+   "input": "]",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "'\n 1ß",
+   "title": "1ß",
+   "artist": "1ß"
+  },
+  {
+   "input": "ft \r[]'\r[1Б Б",
+   "title": "ft1бб",
+   "artist": "ft1бб"
+  },
+  {
+   "input": "\nΣfeaturing(é\u000bΣ [ ",
+   "title": "σfeaturingéσ",
+   "artist": "σfeaturingéσ"
+  },
+  {
+   "input": "ft\t",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": ". \u000béFeat ",
+   "title": "éfeat",
+   "artist": "éfeat"
+  },
+  {
+   "input": ")\ŕ\rΣfeaturingΣ ",
+   "title": "σfeaturingσ",
+   "artist": "σfeaturingσ"
+  },
+  {
+   "input": "ǅé] Σ(]éΣ",
+   "title": "ǆéσéσ",
+   "artist": "ǆéσéσ"
+  },
+  {
+   "input": "featuring",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "[é ) Σ",
+   "title": "σ",
+   "artist": "éσ"
+  },
+  {
+   "input": "éΣ",
+   "title": "éσ",
+   "artist": "éσ"
+  },
+  {
+   "input": "aß\u000bftá",
+   "title": "aßfta",
+   "artist": "aßfta"
+  },
+  {
+   "input": "ß",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "́)a(́ft(ft",
+   "title": "aftft",
+   "artist": "aftft"
+  },
+  {
+   "input": ")featuring\tǅFeat featuringfeat.ǅ]Б\u000b",
+   "title": "featuringǆfeatfeaturingfeatǆб",
+   "artist": "featuringǆfeatfeaturingfeatǆб"
+  },
+  {
+   "input": "1-\u000b-featuringfeaturing\n'",
+   "title": "1featuringfeaturing",
+   "artist": "1featuringfeaturing"
+  },
+  {
+   "input": "\nFeat é́ Бé ́\tfeaturinga",
+   "title": "featéбéfeaturinga",
+   "artist": "featéбéfeaturinga"
+  },
+  {
+   "input": " -\t ]Б[!)(featuringБ",
+   "title": "бfeaturingб",
+   "artist": "бfeaturingб"
+  },
+  {
+   "input": "feat. ftΣ\n.featuring",
+   "title": "featftσfeaturing",
+   "artist": "featftσfeaturing"
+  },
+  {
+   "input": "ßБ1Σǅ!Σa\t\nFeat feat.",
+   "title": "ßб1σǆσa",
+   "artist": "ßб1σǆσa"
+  },
+  {
+   "input": "-éfeaturingß '\u000bFeat Σ",
+   "title": "éfeaturingßfeatσ",
+   "artist": "éfeaturingßfeatσ"
+  },
+  {
+   "input": "feat.featuringft́БΣ\n(",
+   "title": "featfeaturingftбσ",
+   "artist": "featfeaturingftбσ"
+  },
+  {
+   "input": "!",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "feat.!́ß́",
+   "title": "featß",
+   "artist": "featß"
+  },
+  {
+   "input": "ǅé",
+   "title": "ǆé",
+   "artist": "ǆé"
+  },
+  {
+   "input": "\né!ft-\na",
+   "title": "éfta",
+   "artist": "éfta"
+  },
+  {
+   "input": "[",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "\t1éfeat.",
+   "title": "1éfeat",
+   "artist": "1éfeat"
+  },
+  {
+   "input": "ßБaß\t\n\rБ]",
+   "title": "ßбaßб",
+   "artist": "ßбaßб"
+  },
+  {
+   "input": "ftǅǅé",
+   "title": "ftǆǆé",
+   "artist": "ftǆǆé"
+  },
+  {
+   "input": ".a((-\t",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "[Feat \r\t(ǅß\n\t",
+   "title": "featǆß",
+   "artist": "featǆß"
+  },
+  {
+   "input": "  ",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "1!feat.\n [\u000bΣaБǅ",
+   "title": "1featσaбǆ",
+   "artist": "1featσaбǆ"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "['\u000b'feat.a\u000bΣ\n\n ft",
+   "title": "feataσft",
+   "artist": "feataσft"
+  },
+  {
+   "input": "feat.ft1БFeat Б\t",
+   "title": "featft1бfeatб",
+   "artist": "featft1бfeatб"
+  },
+  {
+   "input": "́",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "'",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "\t \ŕ",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "Σ)Б-[.\t",
+   "title": "σб",
+   "artist": "σб"
+  },
+  {
+   "input": " '",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "БaFeat \naΣ",
+   "title": "бafeataσ",
+   "artist": "бafeataσ"
+  },
+  {
+   "input": "aББ́Б]",
+   "title": "aббб",
+   "artist": "aббб"
+  },
+  {
+   "input": " ).[ (-",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "́!ftft feat.",
+   "title": "ftftfeat",
+   "artist": "ftftfeat"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "feat.-é",
+   "title": "featé",
+   "artist": "featé"
+  },
+  {
+   "input": "ß1\t\r)Feat  ]\u000b",
+   "title": "ß1feat",
+   "artist": "ß1feat"
+  },
+  {
+   "input": "'\n( ",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "]Σ!\r[́",
+   "title": "σ",
+   "artist": "σ"
+  },
+  {
+   "input": "́ß)",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "\t",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "].\r \u000b. \n",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "featuring][",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "[\tft!\t",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "1\u000b",
+   "title": "1",
+   "artist": "1"
+  },
+  {
+   "input": "\u000bБ\u000b",
+   "title": "б",
+   "artist": "б"
+  },
+  {
+   "input": "ǅ ß[\r\rǅ",
+   "title": "ǆßǆ",
+   "artist": "ǆßǆ"
+  },
+  {
+   "input": "!ft\r ",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "́feat.ft\u000b é",
+   "title": "featfté",
+   "artist": "featfté"
+  },
+  {
+   "input": "-ßfeat.\nFeat ",
+   "title": "ßfeat",
+   "artist": "ßfeat"
+  },
+  {
+   "input": "ßFeat \nΣΣ",
+   "title": "ßfeatσσ",
+   "artist": "ßfeatσσ"
+  },
+  {
+   "input": "featuringaß[Σ ]]1\u000b",
+   "title": "featuringaß1",
+   "artist": "featuringaßσ1"
+  },
+  {
+   "input": "\tß]\r]1Б\rfeat. \r",
+   "title": "ß1б",
+   "artist": "ß1б"
+  },
+  {
+   "input": "ft",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "featuring-\ré(é",
+   "title": "featuringéé",
+   "artist": "featuringéé"
+  },
+  {
+   "input": ")БǅǅΣfeaturing(\u000b1",
+   "title": "бǆǆσfeaturing1",
+   "artist": "бǆǆσfeaturing1"
+  },
+  {
+   "input": "éfeat.ß!é']",
+   "title": "éfeatßé",
+   "artist": "éfeatßé"
+  },
+  {
+   "input": "é 'ft\r ",
+   "title": "éft",
+   "artist": "éft"
+  },
+  {
+   "input": "\t(featuring\nFeat \n\u000bßFeat  -!",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "(Б -'ǅǅa",
+   "title": "бǆǆa",
+   "artist": "бǆǆa"
+  },
+  {
+   "input": "Feat ",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "é",
+   "title": "é",
+   "artist": "é"
+  },
+  {
+   "input": "\u000bßFeat ß.é'[\ra[",
+   "title": "ßfeatßéa",
+   "artist": "ßfeatßéa"
+  },
+  {
+   "input": "!]1 [ ǅfeat.",
+   "title": "1ǆfeat",
+   "artist": "1ǆfeat"
+  },
+  {
+   "input": "]!ftFeat )\rßFeat ß",
+   "title": "ftfeatßfeatß",
+   "artist": "ftfeatßfeatß"
+  },
+  {
+   "input": ".1 ǅ' ",
+   "title": "1ǆ",
+   "artist": "1ǆ"
+  },
+  {
+   "input": "a\réFeat ]ft ",
+   "title": "aéfeatft",
+   "artist": "aéfeatft"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "feat.[.́",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "1.Б Σ",
+   "title": "1бσ",
+   "artist": "1бσ"
+  },
+  {
+   "input": " !\tß",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "'ǅ-featuring!\n[feat. .",
+   "title": "ǆfeaturingfeat",
+   "artist": "ǆfeaturingfeat"
+  },
+  {
+   "input": "[\rfeat..a]\t '!.a",
+   "title": "a",
+   "artist": "feataa"
+  },
+  {
+   "input": "\u000ba1featuring(ß\u000b\tfeat.feat.\r.",
+   "title": "a1featuringßfeatfeat",
+   "artist": "a1featuringßfeatfeat"
+  },
+  {
+   "input": " '-1!\tБ\n']",
+   "title": "1б",
+   "artist": "1б"
+  },
+  {
+   "input": " ßß ǅ ",
+   "title": "ßßǆ",
+   "artist": "ßßǆ"
+  },
+  {
+   "input": "a",
+   "title": "a",
+   "artist": "a"
+  },
+  {
+   "input": "]a1\u000bΣé ́- ǅ",
+   "title": "a1σéǆ",
+   "artist": "a1σéǆ"
+  },
+  {
+   "input": "!)Feat (a)ft(Σ",
+   "title": "featftσ",
+   "artist": "feataftσ"
+  },
+  {
+   "input": "ǅ ",
+   "title": "ǆ",
+   "artist": "ǆ"
+  },
+  {
+   "input": "Feat  ",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "ftßftfeaturing]Feat aǅ'[ǅfeaturing",
+   "title": "ftßftfeaturingfeataǆǆfeaturing",
+   "artist": "ftßftfeaturingfeataǆǆfeaturing"
+  },
+  {
+   "input": " Бfeaturingfeat.ǅ)(\tБ1'Feat ",
+   "title": "бfeaturingfeatǆб1feat",
+   "artist": "бfeaturingfeatǆб1feat"
+  },
+  {
+   "input": "'Σ",
+   "title": "σ",
+   "artist": "σ"
+  },
+  {
+   "input": "ǅ ",
+   "title": "ǆ",
+   "artist": "ǆ"
+  },
+  {
+   "input": "'feat.\t\rFeat ",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "feat.] [БǅFeat -́.ftfeaturing",
+   "title": "featбǆfeatftfeaturing",
+   "artist": "featбǆfeatftfeaturing"
+  },
+  {
+   "input": "\nft",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "1Feat \u000béfeaturing ",
+   "title": "1featéfeaturing",
+   "artist": "1featéfeaturing"
+  },
+  {
+   "input": "\nfeaturing['",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "!\t",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "é",
+   "title": "é",
+   "artist": "é"
+  },
+  {
+   "input": ".",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "feat.1́featuring",
+   "title": "feat1featuring",
+   "artist": "feat1featuring"
+  },
+  {
+   "input": "-ßé",
+   "title": "ßé",
+   "artist": "ßé"
+  },
+  {
+   "input": "--1é",
+   "title": "1é",
+   "artist": "1é"
+  },
+  {
+   "input": ")\r",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": ".ft\n1",
+   "title": "ft1",
+   "artist": "ft1"
+  },
+  {
+   "input": "\rБ1\u000b Feat feat.Feat .Σ",
+   "title": "б1featfeatfeatσ",
+   "artist": "б1featfeatfeatσ"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "(] ]ß[]\u000bFeat ",
+   "title": "ßfeat",
+   "artist": "ßfeat"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ǅ \n\u000b.",
+   "title": "ǆ",
+   "artist": "ǆ"
+  },
+  {
+   "input": "'\rfeat.featuring",
+   "title": "featfeaturing",
+   "artist": "featfeaturing"
+  },
+  {
+   "input": "feat. ft. featuring'featuring1\u000b",
+   "title": "featftfeaturingfeaturing1",
+   "artist": "featftfeaturingfeaturing1"
+  },
+  {
+   "input": "áБ1[. \n)-",
+   "title": "aб1",
+   "artist": "aб1"
+  },
+  {
+   "input": "\nΣéa",
+   "title": "σéa",
+   "artist": "σéa"
+  },
+  {
+   "input": "(Б)feat.\u000b\u000b\t\u000b)\t(",
+   "title": "feat",
+   "artist": "бfeat"
+  },
+  {
+   "input": "featuring1featuringΣ\t!",
+   "title": "featuring1featuringσ",
+   "artist": "featuring1featuringσ"
+  },
+  {
+   "input": "é'featuring",
+   "title": "éfeaturing",
+   "artist": "éfeaturing"
+  },
+  {
+   "input": "(",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "\t\n  ́\rafeaturing feat.",
+   "title": "afeaturingfeat",
+   "artist": "afeaturingfeat"
+  },
+  {
+   "input": "]́",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "feat.('featuring",
+   "title": "featfeaturing",
+   "artist": "featfeaturing"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ft\u000b ß \t[́",
+   "title": "ftß",
+   "artist": "ftß"
+  },
+  {
+   "input": "Σ́ (!)\n-\r",
+   "title": "σ",
+   "artist": "σ"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": " ft\n",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "feat. -(( ft",
+   "title": "featft",
+   "artist": "featft"
+  },
+  {
+   "input": "-",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ǅБ ǅ",
+   "title": "ǆбǆ",
+   "artist": "ǆбǆ"
+  },
+  {
+   "input": "[)(Feat ft.\nǅ 1 \u000b",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "\r[[Б́\u000b[)",
+   "title": "б",
+   "artist": "б"
+  },
+  {
+   "input": "-",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "\u000b-",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": ".",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "!- ft1'Feat ",
+   "title": "ft1feat",
+   "artist": "ft1feat"
+  },
+  {
+   "input": "\u000b(11",
+   "title": "11",
+   "artist": "11"
+  },
+  {
+   "input": "'[(",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "[́éé!\t]é  ''",
+   "title": "é",
+   "artist": "ééé"
+  },
+  {
+   "input": "(.ǅББ́",
+   "title": "ǆбб",
+   "artist": "ǆбб"
+  },
+  {
+   "input": "featuringΣǅ)\t\r!.́",
+   "title": "featuringσǆ",
+   "artist": "featuringσǆ"
+  },
+  {
+   "input": "1Σ\r ",
+   "title": "1σ",
+   "artist": "1σ"
+  },
+  {
+   "input": "\r-́",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ß[",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "[.(1",
+   "title": "1",
+   "artist": "1"
+  },
+  {
+   "input": "[Σ.",
+   "title": "σ",
+   "artist": "σ"
+  },
+  {
+   "input": "é 1featuringft́featuring]",
+   "title": "é1featuringftfeaturing",
+   "artist": "é1featuringftfeaturing"
+  },
+  {
+   "input": "Б\néft.ßǅ!Бßfeaturing",
+   "title": "бéftßǆбßfeaturing",
+   "artist": "бéftßǆбßfeaturing"
+  },
+  {
+   "input": "featuring",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "́ ftFeat Σ\t",
+   "title": "ftfeatσ",
+   "artist": "ftfeatσ"
+  },
+  {
+   "input": "featuringéß.\t\n-\u000b\rБ\n ",
+   "title": "featuringéßб",
+   "artist": "featuringéßб"
+  },
+  {
+   "input": "\t\u000b́). \n",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "'1[]feat.)éßΣ \n)",
+   "title": "1featéßσ",
+   "artist": "1featéßσ"
+  },
+  {
+   "input": "'-ΣБ-ftfeat.ß1feat.\u000b",
+   "title": "σбftfeatß1feat",
+   "artist": "σбftfeatß1feat"
+  },
+  {
+   "input": "feat.ΣΣ",
+   "title": "featσσ",
+   "artist": "featσσ"
+  },
+  {
+   "input": "́БéǅFeat featuringéfeaturing\r1!",
+   "title": "бéǆfeatfeaturingéfeaturing1",
+   "artist": "бéǆfeatfeaturingéfeaturing1"
+  },
+  {
+   "input": "ǅft",
+   "title": "ǆft",
+   "artist": "ǆft"
+  },
+  {
+   "input": "ß.[featuring. \rfté!",
+   "title": "ßfeaturingfté",
+   "artist": "ßfeaturingfté"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "[1\u000bé.\tΣ\r)",
+   "title": "1éσ",
+   "artist": "1éσ"
+  },
+  {
+   "input": "\u000b",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": " ",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ǅ",
+   "title": "ǆ",
+   "artist": "ǆ"
+  },
+  {
+   "input": "(",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "Feat  .́Feat -feat.́ßftБ",
+   "title": "featfeatfeatßftб",
+   "artist": "featfeatfeatßftб"
+  },
+  {
+   "input": "é\t.\rßéft(á",
+   "title": "éßéfta",
+   "artist": "éßéfta"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "Σ\u000b",
+   "title": "σ",
+   "artist": "σ"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "\tΣ]\t\n\u000bfeat.́'1Feat -",
+   "title": "σfeat1feat",
+   "artist": "σfeat1feat"
+  },
+  {
+   "input": "(Σ))]aБΣfeat.a-",
+   "title": "aбσfeata",
+   "artist": "σaбσfeata"
+  },
+  {
+   "input": "Feat '[1\n.Бfeat..1]feat.",
+   "title": "featfeat",
+   "artist": "feat1бfeat1feat"
+  },
+  {
+   "input": "11Б 1",
+   "title": "11б1",
+   "artist": "11б1"
+  },
+  {
+   "input": "\u000b",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "\u000b(featuring\n -1",
+   "title": "featuring1",
+   "artist": "featuring1"
+  },
+  {
+   "input": "ǅ feat.'aFeat ][́ 1",
+   "title": "ǆfeatafeat1",
+   "artist": "ǆfeatafeat1"
+  },
+  {
+   "input": "feat.afeat.[featuringftFeat '",
+   "title": "featafeatfeaturingftfeat",
+   "artist": "featafeatfeaturingftfeat"
+  },
+  {
+   "input": "featuring-.[)featuringǅ",
+   "title": "featuringfeaturingǆ",
+   "artist": "featuringfeaturingǆ"
+  },
+  {
+   "input": "[[Feat !!]",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ǅßßß\n[é1",
+   "title": "ǆßßßé1",
+   "artist": "ǆßßßé1"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "[1ΣΣFeat  aé ß",
+   "title": "1σσfeataéß",
+   "artist": "1σσfeataéß"
+  },
+  {
+   "input": "\u000b)ßfeat.",
+   "title": "ßfeat",
+   "artist": "ßfeat"
+  },
+  {
+   "input": "́\rБ [\u000b featuringFeat [\ré",
+   "title": "бfeaturingfeaté",
+   "artist": "бfeaturingfeaté"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "ßfeaturingfeaturingß'\n",
+   "title": "ßfeaturingfeaturingß",
+   "artist": "ßfeaturingfeaturingß"
+  },
+  {
+   "input": " Feat 1ééft(feat.-[",
+   "title": "feat1ééftfeat",
+   "artist": "feat1ééftfeat"
+  },
+  {
+   "input": "!\réΣßfeat.ft\tfeat..",
+   "title": "éσßfeatftfeat",
+   "artist": "éσßfeatftfeat"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "é'",
+   "title": "é",
+   "artist": "é"
+  },
+  {
+   "input": "ǅ]ß!ft\ń  .",
+   "title": "ǆßft",
+   "artist": "ǆßft"
+  },
+  {
+   "input": "]́(\r\u000b(\rfeaturing]é1",
+   "title": "é1",
+   "artist": "featuringé1"
+  },
+  {
+   "input": "(\tfeat.\tΣFeat ]",
+   "title": "featσfeat",
+   "artist": "featσfeat"
+  },
+  {
+   "input": "Feat Σ]Б' \nǅ!\t(\r",
+   "title": "featσбǆ",
+   "artist": "featσбǆ"
+  },
+  {
+   "input": "'Σ\u000b 1\nft\t\n]ß]",
+   "title": "σ1",
+   "artist": "σ1"
+  },
+  {
+   "input": "ß)\rfeaturing\t!ß()",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "ß)ǅ\rft́.ft..(",
+   "title": "ßǆftft",
+   "artist": "ßǆftft"
+  },
+  {
+   "input": "\n- \u000b-",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": ".feat.Б́",
+   "title": "featб",
+   "artist": "featб"
+  },
+  {
+   "input": " (ΣßΣБß",
+   "title": "σßσбß",
+   "artist": "σßσбß"
+  },
+  {
+   "input": "\t́Σ",
+   "title": "σ",
+   "artist": "σ"
+  },
+  {
+   "input": "Бft][ftΣaftБ.'featuring",
+   "title": "бftftσaftбfeaturing",
+   "artist": "бftftσaftбfeaturing"
+  },
+  {
+   "input": "\u000b'featuring]ß[fté'feat.'",
+   "title": "featuringßftéfeat",
+   "artist": "featuringßftéfeat"
+  },
+  {
+   "input": "́éa\u000b\u000bǅft",
+   "title": "éaǆft",
+   "artist": "éaǆft"
+  },
+  {
+   "input": "éaa-\u000b",
+   "title": "éaa",
+   "artist": "éaa"
+  },
+  {
+   "input": "\r-\t-ß\t",
+   "title": "ß",
+   "artist": "ß"
+  },
+  {
+   "input": "feat.Feat Б![",
+   "title": "featfeatб",
+   "artist": "featfeatб"
+  },
+  {
+   "input": "",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "'éaБ\t[1́",
+   "title": "éaб1",
+   "artist": "éaб1"
+  },
+  {
+   "input": "( featuring",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "́'ft",
+   "title": "ft",
+   "artist": "ft"
+  },
+  {
+   "input": "[\r)ßfeaturing\u000bБ!1",
+   "title": "ßfeaturingб1",
+   "artist": "ßfeaturingб1"
+  },
+  {
+   "input": "́[-)é.",
+   "title": "é",
+   "artist": "é"
+  },
+  {
+   "input": "́((éFeat [\r",
+   "title": "éfeat",
+   "artist": "éfeat"
+  },
+  {
+   "input": "\n.",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "!featuring ]) Σ",
+   "title": "featuringσ",
+   "artist": "featuringσ"
+  },
+  {
+   "input": "ǅБ",
+   "title": "ǆб",
+   "artist": "ǆб"
+  },
+  {
+   "input": "[featuring\nft\réa-",
+   "title": "featuring",
+   "artist": "featuring"
+  },
+  {
+   "input": "-ß\t\nfté ́feat.(feat.",
+   "title": "ßftéfeatfeat",
+   "artist": "ßftéfeatfeat"
+  },
+  {
+   "input": ". ßé'\n\u000ba ",
+   "title": "ßéa",
+   "artist": "ßéa"
+  },
+  {
+   "input": "featuringΣ",
+   "title": "featuringσ",
+   "artist": "featuringσ"
+  },
+  {
+   "input": "á(Feat 'feat.\u000béБ.\t",
+   "title": "afeatfeatéб",
+   "artist": "afeatfeatéб"
+  },
+  {
+   "input": "1 ",
+   "title": "1",
+   "artist": "1"
+  },
+  {
+   "input": "((!! ",
+   "title": "",
+   "artist": ""
+  },
+  {
+   "input": "1featuring'ǅft]a(ß",
+   "title": "1featuringǆftaß",
+   "artist": "1featuringǆftaß"
+  },
+  {
+   "input": "ßfeat.)featuringft ǅfeaturing featuring",
+   "title": "ßfeatfeaturingftǆfeaturingfeaturing",
+   "artist": "ßfeatfeaturingftǆfeaturingfeaturing"
+  },
+  {
+   "input": "feat.\ŕ",
+   "title": "feat",
+   "artist": "feat"
+  },
+  {
+   "input": "(aft(́é́",
+   "title": "afté",
+   "artist": "afté"
+  }
+ ],
+ "tracks": [
+  {
+   "artist": "Karma Police",
+   "title": "Karma Police - Remastered 2017",
+   "key": "karmapolice|karmapolice"
+  },
+  {
+   "artist": "Karma Police - Remastered 2017",
+   "title": "Karma Police (feat. Someone)",
+   "key": "karmapoliceremastered2017|karmapolice"
+  },
+  {
+   "artist": "Karma Police (feat. Someone)",
+   "title": "KARMA POLICE!",
+   "key": "karmapolicefeatsomeone|karmapolice"
+  },
+  {
+   "artist": "KARMA POLICE!",
+   "title": "Karma Police [Live]",
+   "key": "karmapolice|karmapolice"
+  },
+  {
+   "artist": "Karma Police [Live]",
+   "title": "(Intro)",
+   "key": "karmapolicelive|intro"
+  },
+  {
+   "artist": "(Intro)",
+   "title": "Miles Davis feat. John Coltrane",
+   "key": "intro|milesdavis"
+  },
+  {
+   "artist": "Miles Davis feat. John Coltrane",
+   "title": "Кино",
+   "key": "milesdavis|кино"
+  },
+  {
+   "artist": "Кино",
+   "title": "Группа крови",
+   "key": "кино|группакрови"
+  },
+  {
+   "artist": "Группа крови",
+   "title": "Stay With Me",
+   "key": "группакрови|staywithme"
+  },
+  {
+   "artist": "Stay With Me",
+   "title": "Σ",
+   "key": "staywithme|σ"
+  },
+  {
+   "artist": "Σ",
+   "title": "ΟΔΥΣΣΕΑΣ",
+   "key": "σ|οδυσσεασ"
+  },
+  {
+   "artist": "ΟΔΥΣΣΕΑΣ",
+   "title": "İstanbul",
+   "key": "οδυσσεασ|istanbul"
+  },
+  {
+   "artist": "İstanbul",
+   "title": "Straße",
+   "key": "istanbul|straße"
+  },
+  {
+   "artist": "Straße",
+   "title": "ǅemal",
+   "key": "straße|ǆemal"
+  },
+  {
+   "artist": "ǅemal",
+   "title": "Ⅻ Song",
+   "key": "ǆemal|song"
+  },
+  {
+   "artist": "Ⅻ Song",
+   "title": "١٢٣",
+   "key": "song|١٢٣"
+  },
+  {
+   "artist": "١٢٣",
+   "title": "𝐀𝐁𝐂 Song",
+   "key": "١٢٣|𝐀𝐁𝐂song"
+  },
+  {
+   "artist": "𝐀𝐁𝐂 Song",
+   "title": "😀 Smile",
+   "key": "𝐀𝐁𝐂song|smile"
+  },
+  {
+   "artist": "😀 Smile",
+   "title": "A - B",
+   "key": "smile|ab"
+  },
+  {
+   "artist": "A - B",
+   "title": "A\u000b-\u000bB",
+   "key": "ab|ab"
+  },
+  {
+   "artist": "A\u000b-\u000bB",
+   "title": "Title\r- x",
+   "key": "ab|title"
+  },
+  {
+   "artist": "Title\r- x",
+   "title": "Song - Live\nExtra",
+   "key": "titlex|songliveextra"
+  },
+  {
+   "artist": "Song - Live\nExtra",
+   "title": "Song (Live",
+   "key": "songliveextra|songlive"
+  },
+  {
+   "artist": "Song (Live",
+   "title": "Song) (x]",
+   "key": "songlive|song"
+  },
+  {
+   "artist": "Song) (x]",
+   "title": "Feat. Someone",
+   "key": "songx|featsomeone"
+  },
+  {
+   "artist": "Feat. Someone",
+   "title": "A FEAT. B",
+   "key": "featsomeone|a"
+  },
+  {
+   "artist": "A FEAT. B",
+   "title": "A ft B",
+   "key": "a|a"
+  },
+  {
+   "artist": "A ft B",
+   "title": "A featuring B",
+   "key": "a|a"
+  },
+  {
+   "artist": "A featuring B",
+   "title": "A feat.B",
+   "key": "a|afeatb"
+  },
+  {
+   "artist": "A feat.B",
+   "title": "Café del Mar",
+   "key": "afeatb|cafédelmar"
+  },
+  {
+   "artist": "Café del Mar",
+   "title": "é",
+   "key": "cafédelmar|e"
+  },
+  {
+   "artist": "é",
+   "title": "  ",
+   "key": "e|"
+  },
+  {
+   "artist": "  ",
+   "title": "",
+   "key": "|"
+  },
+  {
+   "artist": "",
+   "title": "(Intro)",
+   "key": "|intro"
+  },
+  {
+   "artist": "(Intro)",
+   "title": "[Live] - Remastered",
+   "key": "intro|liveremastered"
+  },
+  {
+   "artist": "[Live] - Remastered",
+   "title": "x - y - z",
+   "key": "liveremastered|x"
+  },
+  {
+   "artist": "x - y - z",
+   "title": "A Ft. B",
+   "key": "xyz|a"
+  },
+  {
+   "artist": "A Ft. B",
+   "title": "Ａｂｃ",
+   "key": "a|ａｂｃ"
+  },
+  {
+   "artist": "Ａｂｃ",
+   "title": "Song\t-\tLive",
+   "key": "ａｂｃ|song"
+  },
+  {
+   "artist": "Song\t-\tLive",
+   "title": "Song  (feat. X) - Mix",
+   "key": "songlive|song"
+  },
+  {
+   "artist": "Song  (feat. X) - Mix",
+   "title": "Beyoncé feat. JAY-Z",
+   "key": "songfeatxmix|beyoncé"
+  },
+  {
+   "artist": "Beyoncé feat. JAY-Z",
+   "title": "AC/DC",
+   "key": "beyoncé|acdc"
+  },
+  {
+   "artist": "AC/DC",
+   "title": "Guns N' Roses",
+   "key": "acdc|gunsnroses"
+  },
+  {
+   "artist": "Guns N' Roses",
+   "title": "P!nk",
+   "key": "gunsnroses|pnk"
+  },
+  {
+   "artist": "P!nk",
+   "title": "Sigur Rós",
+   "key": "pnk|sigurrós"
+  },
+  {
+   "artist": "Sigur Rós",
+   "title": "Мумий Тролль feat. Земфира",
+   "key": "sigurrós|мумийтролль"
+  },
+  {
+   "artist": "Мумий Тролль feat. Земфира",
+   "title": "Ｆeat",
+   "key": "мумийтролль|ｆeat"
+  },
+  {
+   "artist": "Ｆeat",
+   "title": "Σ\t\r é-ßß\r",
+   "key": "ｆeat|σéßß"
+  },
+  {
+   "artist": "Σ\t\r é-ßß\r",
+   "title": "Feat  Σ )é['ß)",
+   "key": "σéßß|featσé"
+  },
+  {
+   "artist": "Feat  Σ )é['ß)",
+   "title": "feat.)Σ'1\r(] ß ",
+   "key": "featσéß|featσ1ß"
+  }
+ ],
+ "trim": [
+  {
+   "input": "x",
+   "output": "x"
+  },
+  {
+   "input": " x ",
+   "output": "x"
+  },
+  {
+   "input": "\u001cx",
+   "output": "\u001cx"
+  },
+  {
+   "input": "\u000bx\u000b",
+   "output": "x"
+  },
+  {
+   "input": "\u2028x",
+   "output": "x"
+  },
+  {
+   "input": "　x",
+   "output": "x"
+  },
+  {
+   "input": "​x",
+   "output": "​x"
+  },
+  {
+   "input": "﻿x",
+   "output": "﻿x"
+  },
+  {
+   "input": " x ",
+   "output": "x"
+  },
+  {
+   "input": "᠎x",
+   "output": "᠎x"
+  }
+ ],
+ "lower": [
+  {
+   "input": "İ",
+   "output": "i"
+  },
+  {
+   "input": "Σ",
+   "output": "σ"
+  },
+  {
+   "input": "ẞ",
+   "output": "ß"
+  },
+  {
+   "input": "ǅ",
+   "output": "ǆ"
+  },
+  {
+   "input": "ΟΔΥΣΣΕΑΣ",
+   "output": "οδυσσεασ"
+  },
+  {
+   "input": "ABC",
+   "output": "abc"
+  }
+ ],
+ "upper": [
+  {
+   "input": "ß",
+   "output": "ß"
+  },
+  {
+   "input": "ǆ",
+   "output": "Ǆ"
+  },
+  {
+   "input": "ﬁ",
+   "output": "ﬁ"
+  },
+  {
+   "input": "abc",
+   "output": "ABC"
+  },
+  {
+   "input": "ı",
+   "output": "I"
+  },
+  {
+   "input": "ÿ",
+   "output": "Ÿ"
+  },
+  {
+   "input": "usep4031",
+   "output": "USEP4031"
+  }
+ ]
+}
